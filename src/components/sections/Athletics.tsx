@@ -26,7 +26,7 @@ export const Athletics = () => {
   const { lang, t } = useLanguage();
 
   return (
-    <section className="py-28 px-6">
+    <section id="athletics" className="py-28 px-6">
       <div className="max-w-4xl mx-auto">
         <motion.div
           initial={{ opacity: 0 }}

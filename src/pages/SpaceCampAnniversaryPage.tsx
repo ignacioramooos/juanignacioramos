@@ -2,28 +2,10 @@ import { Link } from "react-router-dom";
 import { ArrowLeft, Calendar } from "@/components/icons";
 import { Navbar } from "@/components/Navbar";
 import { SEOHead } from "@/components/SEOHead";
-
-const articlePath = "/blog/space-camp-un-ano";
-const articleUrl = `https://juanignacioramos.com${articlePath}`;
-const publishedAt = "2026-06-02";
+import { articlePath, articleUrl, exhibits, publishedAt } from "@/data/spaceCamp";
 
 const images = [
-  {
-    src: "/articles/space-camp-anniversary/01-saturn-v-hall.jpg",
-    alt: "Saturn V Hall at the Davidson Center for Space Exploration",
-  },
-  {
-    src: "/articles/space-camp-anniversary/02-shuttle.jpg",
-    alt: "Space Shuttle exhibit at the U.S. Space & Rocket Center",
-  },
-  {
-    src: "/articles/space-camp-anniversary/03-rocketdyne-f1.jpg",
-    alt: "Rocketdyne F-1 engine exhibit",
-  },
-  {
-    src: "/articles/space-camp-anniversary/04-saturnv.jpg",
-    alt: "Saturn V rocket exhibit",
-  },
+  ...exhibits,
   {
     src: "/articles/space-camp-anniversary/05-yo-de-chico.jpg",
     alt: "Juan Ignacio Ramos as a child",

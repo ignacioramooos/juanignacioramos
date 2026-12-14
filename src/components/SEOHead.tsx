@@ -30,7 +30,9 @@ export const SEOHead = ({
 }: SEOHeadProps) => {
   const location = useLocation();
   const currentPath = path || location.pathname;
-  const canonicalUrl = `https://juanignacioramos.com${currentPath}`;
+  const canonicalUrl = window.location.hostname.startsWith("gallery.")
+    ? "https://gallery.juanignacioramos.com/"
+    : `https://juanignacioramos.com${currentPath}`;
 
   useEffect(() => {
     // Update document title

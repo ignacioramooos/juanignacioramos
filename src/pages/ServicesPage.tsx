@@ -1,3 +1,4 @@
+import { EasterEggs } from "@/components/EasterEggs";
 import { Navbar } from "@/components/Navbar";
 import { motion, useReducedMotion } from "framer-motion";
 import { Link } from "react-router-dom";
@@ -37,6 +38,7 @@ const ServicesPage = () => {
         jsonLd={jsonLd}
       />
       <Navbar />
+      <EasterEggs servicesOnly/>
       <div className="pt-32 pb-24 px-5 sm:px-[5vw]">
         <div className="max-w-6xl mx-auto">
           <motion.div

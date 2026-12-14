@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -6,30 +7,33 @@ import { BrowserRouter, Routes, Route, useLocation, Navigate } from "react-route
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { LanguageProvider } from "@/i18n/LanguageContext";
 import { StarfieldBackground } from "@/components/StarfieldBackground";
-import { ProtectedRoute } from "@/components/ProtectedRoute";
-import { AnimatePresence } from "framer-motion";
+import { AnimatePresence, MotionConfig } from "framer-motion";
 import { PageTransition } from "@/components/PageTransition";
 import Index from "./pages/Index";
-import NotFound from "./pages/NotFound";
-import ContactPage from "./pages/ContactPage";
-import ProjectsPage from "./pages/ProjectsPage";
-import CollegesPage from "./pages/CollegesPage";
-import BlogPage from "./pages/BlogPage";
-import BlogPostPage from "./pages/BlogPostPage";
-import SpaceCampAnniversaryPage from "./pages/SpaceCampAnniversaryPage";
-import LoginPage from "./pages/LoginPage";
-import AdminPage from "./pages/AdminPage";
-import DocumentsPage from "./pages/DocumentsPage";
-import ServicesPage from "./pages/ServicesPage";
-import ServiceDetailPage from "./pages/ServiceDetailPage";
-import LabPage from "./pages/LabPage";
-import IdeasPage from "./pages/IdeasPage";
-import GalleryPage from "./pages/GalleryPage";
-import ProfilePage from "./pages/ProfilePage";
 import { MobileBottomNav } from "@/components/MobileBottomNav";
-import BuyGasPage from "./pages/BuyGasPage";
-import ResumePage from "./pages/ResumePage";
-import ResumePrivatePage from "./pages/ResumePrivatePage";
+
+const ProtectedRoute = lazy(() =>
+  import("./components/ProtectedRoute").then((m) => ({ default: m.ProtectedRoute })),
+);
+const NotFound = lazy(() => import("./pages/NotFound"));
+const ContactPage = lazy(() => import("./pages/ContactPage"));
+const ProjectsPage = lazy(() => import("./pages/ProjectsPage"));
+const CollegesPage = lazy(() => import("./pages/CollegesPage"));
+const BlogPage = lazy(() => import("./pages/BlogPage"));
+const BlogPostPage = lazy(() => import("./pages/BlogPostPage"));
+const SpaceCampAnniversaryPage = lazy(() => import("./pages/SpaceCampAnniversaryPage"));
+const LoginPage = lazy(() => import("./pages/LoginPage"));
+const AdminPage = lazy(() => import("./pages/AdminPage"));
+const DocumentsPage = lazy(() => import("./pages/DocumentsPage"));
+const ServicesPage = lazy(() => import("./pages/ServicesPage"));
+const ServiceDetailPage = lazy(() => import("./pages/ServiceDetailPage"));
+const LabPage = lazy(() => import("./pages/LabPage"));
+const IdeasPage = lazy(() => import("./pages/IdeasPage"));
+const GalleryPage = lazy(() => import("./pages/GalleryPage"));
+const ProfilePage = lazy(() => import("./pages/ProfilePage"));
+const BuyGasPage = lazy(() => import("./pages/BuyGasPage"));
+const ResumePage = lazy(() => import("./pages/ResumePage"));
+const ResumePrivatePage = lazy(() => import("./pages/ResumePrivatePage"));
 
 const queryClient = new QueryClient();
 
@@ -94,7 +98,11 @@ const App = () => {
             <Toaster />
             <Sonner />
             <BrowserRouter>
-              <AnimatedRoutes />
+              <MotionConfig reducedMotion="user">
+                <Suspense fallback={<div className="min-h-screen" aria-busy="true" />}>
+                  <AnimatedRoutes />
+                </Suspense>
+              </MotionConfig>
               {!galleryHost && <MobileBottomNav />}
             </BrowserRouter>
           </TooltipProvider>

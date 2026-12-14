@@ -31,16 +31,17 @@ export const Awards = () => {
   const { lang, t } = useLanguage();
   const reduceMotion = useReducedMotion();
   const [lit, setLit] = useState(0);
+  const [pinned, setPinned] = useState(false);
 
   // One name at a time is lit, cycling every two seconds.
   useEffect(() => {
-    if (reduceMotion) return;
+    if (reduceMotion || pinned) return;
     const id = setInterval(() => setLit((v) => (v + 1) % awards.length), 2000);
     return () => clearInterval(id);
-  }, [reduceMotion]);
+  }, [reduceMotion, pinned]);
 
   return (
-    <section className="py-32 sm:py-40 px-5 sm:px-[5vw]">
+    <section id="awards" className="py-32 sm:py-40 px-5 sm:px-[5vw]">
       <div className="max-w-6xl mx-auto">
         <motion.div
           initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 24 }}
@@ -52,12 +53,14 @@ export const Awards = () => {
             <span className="text-foreground">{t.awards.title}: </span>
             {awards.map((award, i) => (
               <span key={i}>
-                <span
-                  className={`name-cycle ${lit === i ? "text-foreground" : "text-muted-foreground/60"}`}
+                <button
+                  aria-pressed={pinned && lit===i}
+                  onClick={()=>{setLit(i);setPinned(!pinned || lit!==i);}}
+                  className={`name-cycle inline text-left hover:text-foreground ${lit === i ? "text-foreground" : "text-muted-foreground"}`}
                   title={lang === "es" ? award.descriptionEs : award.description}
                 >
                   {lang === "es" && award.titleEs ? award.titleEs : award.title} ({award.year})
-                </span>
+                </button>
                 {i < awards.length - 1 ? ", " : "."}
               </span>
             ))}

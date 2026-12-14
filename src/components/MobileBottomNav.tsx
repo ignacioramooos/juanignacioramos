@@ -8,6 +8,7 @@ const spring = { type: "spring", bounce: 0, duration: 0.35 } as const;
 
 export const MobileBottomNav = () => {
   const location = useLocation();
+  const [opening, setOpening] = useState(() => window.scrollY < 90);
   const [exploreOpen, setExploreOpen] = useState(false);
   const { t } = useLanguage();
   const reduce = useReducedMotion();
@@ -24,6 +25,16 @@ export const MobileBottomNav = () => {
   ];
   const explorePaths = exploreLinks.map((l) => l.href);
   const path = location.pathname;
+
+  useEffect(() => {
+    if (path !== "/") return;
+    const update = () => setOpening(window.scrollY < 90);
+    update();
+    window.addEventListener("scroll",update,{passive:true});
+    return () => window.removeEventListener("scroll",update);
+  }, [path]);
+
+  if (path === "/" && opening && !exploreOpen) return null;
 
   const activeKey = exploreOpen
     ? "explore"

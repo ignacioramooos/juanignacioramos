@@ -34,6 +34,7 @@
 
 import { useEffect, useState, useCallback, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useLanguage } from "@/i18n/LanguageContext";
 import { Rocket } from "@/components/icons";
 
 // ─── Constants ────────────────────────────────────────────────────────────────
@@ -93,7 +94,8 @@ const SmokePuff = ({ index }: { index: number }) => (
 
 // ─── Main component ───────────────────────────────────────────────────────────
 
-export const EasterEggs = () => {
+export const EasterEggs = ({ servicesOnly = false }: {servicesOnly?:boolean}) => {
+  const {t,lang} = useLanguage();
   // 1. Konami
   const [konamiProgress, setKonamiProgress] = useState(0);
   const [showKonami, setShowKonami] = useState(false);
@@ -122,6 +124,7 @@ export const EasterEggs = () => {
   // ── 1. Konami code ────────────────────────────────────────────────────────
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
       const pressed = e.key.toLowerCase();
       const target = KONAMI[konamiProgress].toLowerCase();
 
@@ -170,7 +173,7 @@ export const EasterEggs = () => {
   useEffect(() => {
     let buffer = "";
     const handler = (e: KeyboardEvent) => {
-      if (e.key.length !== 1) return;
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement || e.key.length !== 1) return;
       buffer = (buffer + e.key.toLowerCase()).slice(-6);
       if (!crashLocked.current && (buffer.includes("bear") || buffer.includes("red"))) {
         buffer = "";
@@ -217,6 +220,8 @@ export const EasterEggs = () => {
     });
   }, [spin]);
 
+  if (servicesOnly) return null;
+
   // ── Render ────────────────────────────────────────────────────────────────
   return (
     <>
@@ -250,14 +255,14 @@ export const EasterEggs = () => {
       </AnimatePresence>
 
       {/* ── Footer (Easter Egg 2 trigger) — "a single quiet line" ──────────── */}
-      <footer className={`mt-[30svh] pb-8 px-5 sm:px-[72px] transition-transform duration-1000 ${spin ? "rotate-[360deg]" : ""}`}>
+      <footer className={`mt-[16svh] pb-28 md:pb-8 px-5 sm:px-[72px] transition-transform duration-1000 ${spin ? "rotate-[360deg]" : ""}`}>
         <div className="grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr] items-baseline gap-2 sm:gap-6 text-sm">
-          <p className="text-muted-foreground">Aspiring aerospace engineer · Montevideo</p>
+          <p className="text-muted-foreground">{lang==="es"?"Aspirante a ingeniero aeroespacial":"Aspiring aerospace engineer"} · Montevideo</p>
           <nav className="flex flex-wrap gap-x-6 gap-y-1 sm:justify-center">
-            <a href="/projects" className="text-foreground hover:text-muted-foreground transition-colors duration-200">Projects</a>
-            <a href="/resume" className="text-foreground hover:text-muted-foreground transition-colors duration-200">Resume</a>
-            <a href="/blog" className="text-foreground hover:text-muted-foreground transition-colors duration-200">Blog</a>
-            <a href="/contact" className="text-foreground hover:text-muted-foreground transition-colors duration-200">Contact</a>
+            <a href="/projects" className="text-foreground hover:text-muted-foreground transition-colors duration-200">{t.nav.projects}</a>
+            <a href="/resume" className="text-foreground hover:text-muted-foreground transition-colors duration-200">{t.nav.resume}</a>
+            <a href="/blog" className="text-foreground hover:text-muted-foreground transition-colors duration-200">{t.nav.blog}</a>
+            <a href="/contact" className="text-foreground hover:text-muted-foreground transition-colors duration-200">{t.nav.contact}</a>
           </nav>
           <p className="text-muted-foreground sm:text-right">
             ©{" "}

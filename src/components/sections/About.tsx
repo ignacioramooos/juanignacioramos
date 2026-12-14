@@ -32,7 +32,9 @@ export const About = () => {
       <div className="max-w-6xl mx-auto">
         {/* Statement — pure typography, no imagery */}
         <motion.div {...enter(0)}>
-          <p className="text-sm text-muted-foreground mb-10">{t.about.title} · {t.about.motto} · {getAge()}</p>
+          <p className="eyebrow mb-5">{t.about.motto} · {getAge()}</p>
+          <h2 className="mb-3">{t.about.title}</h2>
+          <p className="text-sm text-muted-foreground mb-10">{t.hero.subtitle}</p>
           <p className="text-[clamp(1.35rem,2.2vw,2rem)] leading-[1.35] tracking-tight text-foreground max-w-5xl">
             {t.about.p1}
           </p>

@@ -7,20 +7,21 @@ const EASE = [0.23, 1, 0.32, 1] as const;
 const CountUp = ({ end, suffix = "", duration = 2 }: { end: number; suffix?: string; duration?: number }) => {
   const [count, setCount] = useState(0);
   const containerRef = useRef<HTMLSpanElement>(null);
-  const [hasAnimated, setHasAnimated] = useState(false);
+
   const reduceMotion = useReducedMotion();
 
   useEffect(() => {
     const el = containerRef.current;
-    if (!el || hasAnimated) return;
+    if (!el) return;
+    let timer: ReturnType<typeof setInterval>;
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          setHasAnimated(true);
+          observer.disconnect();
           if (reduceMotion) { setCount(end); return; }
           let start = 0;
           const step = end / (duration * 60);
-          const timer = setInterval(() => {
+          timer = setInterval(() => {
             start += step;
             if (start >= end) { setCount(end); clearInterval(timer); }
             else setCount(Math.floor(start));
@@ -30,8 +31,8 @@ const CountUp = ({ end, suffix = "", duration = 2 }: { end: number; suffix?: str
       { threshold: 0.3 }
     );
     observer.observe(el);
-    return () => observer.disconnect();
-  }, [end, duration, hasAnimated, reduceMotion]);
+    return () => {observer.disconnect(); clearInterval(timer);};
+  }, [end, duration, reduceMotion]);
 
   return <span ref={containerRef} className="tabular-nums">{count.toLocaleString()}{suffix}</span>;
 };

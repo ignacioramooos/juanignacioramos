@@ -1,0 +1,15 @@
+Earth textures
+
+night.jpg
+NASA Earth Observatory image by Joshua Stevens, using Suomi NPP VIIRS data from Miguel Román, NASA Goddard Space Flight Center.
+Black Marble, 2016, 0.1 degree global colour map.
+https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/144000/144898/BlackMarble_2016_01deg.jpg
+
+clouds.jpg
+NASA Earth Observatory, Blue Marble cloud composite, Reto Stöckli and Robert Simmon.
+https://eoimages.gsfc.nasa.gov/images/imagerecords/57000/57747/cloud_combined_2048.jpg
+Archived copy of the NASA cloud map
+https://github.com/Depal-Jakub/orbital-bloom/blob/main/public/assets/earth-clouds-2048.jpg
+SHA-256 daddaad84d7a33bbbc86cdda3f591099f57cee8607b7bcf3b67eb7e4f7a1c793
+
+Lighting, atmosphere, drift and orbital paths are illustrative. No NASA endorsement is implied.

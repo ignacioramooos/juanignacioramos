@@ -1,3 +1,5 @@
+import { useState } from "react";
+import { Waypoints } from "@/components/atlas/Waypoints";
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/sections/Hero";
 import { HighlightReel } from "@/components/sections/HighlightReel";
@@ -19,8 +21,9 @@ import { SEOHead } from "@/components/SEOHead";
 import { personJsonLd, websiteJsonLd } from "@/data/profile";
 
 const Index = () => {
+  const [place, setPlace] = useState(0);
   return (
-    <main className="min-h-screen bg-background text-foreground">
+    <main className="portfolio relative min-h-screen text-foreground">
       <SEOHead
         title="Juan Ignacio Ramos - Portfolio"
         description="Juan Ignacio Ramos is an aspiring aerospace engineer from Montevideo, Uruguay. Explore his portfolio, aerospace projects, leadership experience, French BAC Mention Très Bien, and Advanced Space Academy scholarship."
@@ -41,9 +44,10 @@ const Index = () => {
         }}
       />
       <Navbar />
-      <Hero />
+      <Hero index={place} select={setPlace} />
       <HighlightReel />
       <About />
+      <Waypoints index={place} select={setPlace} />
       <WhatDrivesMe />
       <Experience />
       <Education />

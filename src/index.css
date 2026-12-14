@@ -1,4 +1,22 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap');
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url("@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 1000;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url("@fontsource-variable/dm-sans/files/dm-sans-latin-wght-italic.woff2") format("woff2");
+  font-weight: 100 1000;
+  font-style: italic;
+  font-display: swap;
+}
 
 @tailwind base;
 @tailwind components;
@@ -17,7 +35,7 @@
     --secondary: 35 15% 90%;
     --secondary-foreground: 0 0% 15%;
     --muted: 35 10% 92%;
-    --muted-foreground: 0 0% 40%;
+    --muted-foreground: 220 5% 34%;
     --accent: 30 20% 88%;
     --accent-foreground: 0 0% 9%;
     --destructive: 0 72% 51%;
@@ -31,9 +49,9 @@
   }
 
   .dark {
-    --background: 0 0% 5%;
+    --background: 220 21% 4%;
     --foreground: 40 15% 92%;
-    --card: 0 0% 8%;
+    --card: 220 14% 8%;
     --card-foreground: 40 15% 92%;
     --popover: 0 0% 8%;
     --popover-foreground: 40 15% 92%;
@@ -42,7 +60,7 @@
     --secondary: 0 0% 12%;
     --secondary-foreground: 40 15% 92%;
     --muted: 0 0% 14%;
-    --muted-foreground: 0 0% 55%;
+    --muted-foreground: 216 7% 68%;
     --accent: 0 0% 14%;
     --accent-foreground: 40 15% 92%;
     --destructive: 0 62% 30%;
@@ -252,3 +270,52 @@ html {
   line-height: 1.15;
 }
 .slide-badge, .slide-page { white-space: nowrap; }
+
+html { scroll-padding-top: 5rem; }
+:focus-visible {outline: 2px solid var(--signal); outline-offset:4px;}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior:auto; }
+  *, *::before, *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+}
+
+:is(.flight,.bench,.waypoints) input[type=range] {
+  appearance:none; background:transparent; width:100%; flex:1; min-width:0;
+  height:38px; margin:0; cursor:ew-resize;
+}
+:is(.flight,.bench,.waypoints) input[type=range]::-webkit-slider-runnable-track { background:hsl(var(--foreground)/.38);height:2px }
+:is(.flight,.bench,.waypoints) input[type=range]::-moz-range-track { background:hsl(var(--foreground)/.38);height:2px }
+:is(.flight,.bench,.waypoints) input[type=range]::-webkit-slider-thumb {
+  appearance:none; border-radius:50%; width:14px;height:14px;background:var(--signal);margin-top:-6px;
+}
+:is(.flight,.bench,.waypoints) input[type=range]::-moz-range-thumb {
+  border-radius:50%; border:0; width:14px;height:14px;background:var(--signal);
+}
+
+.portfolio > section:not(.opening,#contact,#journey) {
+  padding:clamp(72px,10svh,136px) var(--edge);
+}
+.portfolio > section:not(.opening,#contact,#journey) > div {max-width:1240px;}
+.portfolio > section:not(.opening,#contact,#journey) h2 {
+  font-size:clamp(34px,4.1vw,68px); font-weight:300; letter-spacing:-.045em;
+}
+.portfolio > section:not(.opening,#contact,#journey) h3 {font-weight:400}
+.portfolio #volunteering p.text-sm,.portfolio #athletics p.text-sm {font-size:16px;}
+.portfolio #volunteering .grid,.portfolio #athletics .group {border-top:1px solid var(--hair);padding-block:24px;}
+.portfolio #athletics .space-y-8 > * {margin-top:0;}
+.portfolio #athletics .group > div {flex-wrap:wrap;}
+
+.contact-stage,.contact-chat {max-width:1480px;margin:auto;padding:0 var(--edge)}
+.contact-stage {display:grid;grid-template-columns:1fr minmax(360px,448px);gap:6vw;align-items:center;min-height:90svh;padding-block:90px 42px}
+.contact-call {min-width:0}
+.contact-call .eyebrow {color:var(--signal)}
+.contact-call h2 {font-size:clamp(48px,7vw,116px);font-weight:300;letter-spacing:-.066em;line-height:.99;margin:24px 0}
+.contact-card {width:100%;padding:clamp(20px,2.7vw,44px);border-radius:6px;}
+.contact-chat {padding-bottom:100px}
+.signal-trace {display:block;width:112%;margin:2vw -6% 0;aspect-ratio:2;mask-image:linear-gradient(90deg,transparent,#000 24%,#000 75%,transparent)}
+@media(max-width:850px) {
+ .contact-stage {grid-template-columns:100%;padding-top:48px;gap:0;max-width:556px}
+ .contact-call {position:relative;padding-bottom:24px}
+ .contact-call h2 {font-size:clamp(40px,10vw,58px);margin:14px 0 0}
+ .contact-chat {max-width:556px}
+ .signal-trace {position:absolute;bottom:100%;display:none}
+}

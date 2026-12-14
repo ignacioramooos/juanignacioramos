@@ -35,9 +35,9 @@ export const ServicesPreview = () => {
                 viewport={{ once: true }}
                 transition={{ delay: 0.05 * i, duration: 0.4 }}
               >
-                <Link to={`/services/${service.slug}`} className="group block p-5 rounded-lg bg-card border border-border hover:border-foreground/20 transition-colors h-full">
-                  <h3 className="font-display font-semibold text-sm mb-1">{lang === "es" ? service.titleEs : service.title}</h3>
-                  <p className="text-xs text-muted-foreground leading-relaxed line-clamp-2">{lang === "es" ? service.shortDescriptionEs : service.shortDescription}</p>
+                <Link to={`/services/${service.slug}`} className="group block py-5 border-t border-foreground/20 hover:border-foreground transition-colors h-full">
+                  <h3 className="font-display font-medium text-lg mb-1">{lang === "es" ? service.titleEs : service.title}</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed line-clamp-2">{lang === "es" ? service.shortDescriptionEs : service.shortDescription}</p>
                 </Link>
               </motion.div>
             ))}

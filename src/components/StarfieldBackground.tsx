@@ -1,8 +1,12 @@
 import { useEffect, useRef } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { useTheme } from "./ThemeProvider";
 
-// Real northern hemisphere stars: [RA (hours 0-24), Dec (degrees -30 to 90), magnitude (0=brightest)]
+// Bright star catalogue: [RA (hours 0-24), Dec (degrees -90 to 90), apparent magnitude]
 const STARS: [number, number, number][] = [
+  // Southern Cross, Centaurus, Carina, Eridanus
+  [12.443, -63.10, .76], [12.52,-57.11,1.6], [12.795,-59.69,1.25], [12.252,-58.75,2.8],
+  [14.660,-60.84,-.27], [14.063,-60.37,.61], [6.399,-52.7,-.74], [1.628,-57.24,.46],
   // Ursa Minor (Little Dipper)
   [2.53, 89.26, 1.97],   // Polaris
   [14.84, 74.16, 2.08],  // Kochab
@@ -127,122 +131,50 @@ const STARS: [number, number, number][] = [
   [4.95, 33.17, 3.72],   // Epsilon Per
 ];
 
-// Project RA/Dec to screen coords using stereographic projection
-function projectStar(
-  ra: number,
-  dec: number,
-  width: number,
-  height: number,
-  rotation: number,
-  scrollOffset: number
-): [number, number] {
-  const raRad = (ra / 24) * Math.PI * 2 + rotation;
-  const decRad = (dec * Math.PI) / 180;
-  const centerDec = (60 * Math.PI) / 180; // Lowered from 80° to spread stars wider
-
-  const sinDec = Math.sin(decRad);
-  const cosDec = Math.cos(decRad);
-  const sinCenter = Math.sin(centerDec);
-  const cosCenter = Math.cos(centerDec);
-
-  const denom = 1 + sinCenter * sinDec + cosCenter * cosDec * Math.cos(raRad);
-  if (denom < 0.1) return [-100, -100];
-
-  const scale = Math.min(width, height) * 0.7; // Increased from 0.45 for wider spread
-  const x = (scale * cosDec * Math.sin(raRad)) / denom;
-  const y = (scale * (cosCenter * sinDec - sinCenter * cosDec * Math.cos(raRad))) / denom;
-
-  return [
-    width / 2 + x,
-    height / 2 - y + scrollOffset,
-  ];
-}
-
-function magnitudeToSize(mag: number): number {
-  return Math.max(0.5, 3 - mag * 0.5);
-}
-
+// A stereographic sky plate with a seeded field of decorative faint stars.
+// Rasterize on resize instead of running a second full-screen animation loop.
 export const StarfieldBackground = () => {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const { scrollY } = useScroll();
+  const opacity = useTransform(scrollY,[200,960],[1,.29]);
+  const ref = useRef<HTMLCanvasElement>(null);
   const { theme } = useTheme();
-  const animRef = useRef<number>(0);
-  const startTime = useRef(Date.now());
-  const currentScrollOffset = useRef(0);
-
   useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
+    const canvas = ref.current!;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
-
-    let running = true;
-
-    const resize = () => {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    };
-    resize();
-    window.addEventListener("resize", resize);
-
-    const draw = () => {
-      if (!running) return;
-      const w = canvas.width;
-      const h = canvas.height;
-      ctx.clearRect(0, 0, w, h);
-
-      const elapsed = (Date.now() - startTime.current) / 1000;
-      const rotation = elapsed * 0.0005; // Slower rotation (was 0.001)
-
-      // Lerped scroll offset for smooth parallax
-      const targetOffset = window.scrollY * 0.03;
-      currentScrollOffset.current += (targetOffset - currentScrollOffset.current) * 0.05;
-      const scrollOffset = currentScrollOffset.current;
-
-      const isDark = document.documentElement.classList.contains("dark");
-      const baseOpacity = isDark ? 0.7 : 0.2;
-
-      for (let i = 0; i < STARS.length; i++) {
-        const [ra, dec, mag] = STARS[i];
-        const [x, y] = projectStar(ra, dec, w, h, rotation, scrollOffset);
-
-        if (x < -10 || x > w + 10 || y < -10 || y > h + 10) continue;
-
-        const size = magnitudeToSize(mag);
-        // Softer twinkle: lower frequency (0.8), gentler range (0.75-1.0)
-        const twinkle = 0.75 + 0.25 * Math.sin(elapsed * (0.8 + (i % 7) * 0.15) + i * 2.1);
-        const alpha = baseOpacity * twinkle;
-
-        const warmth = 220 + (i % 3) * 15;
+    const paint = () => {
+      const w = window.innerWidth, h = window.innerHeight;
+      const dpr = Math.min(devicePixelRatio,2);
+      canvas.width = w*dpr;
+      canvas.height = h*dpr;
+      ctx.scale(dpr,dpr);
+      let seed = 114;
+      const rand = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+      const star = (x:number,y:number,r:number,alpha:number) => {
+        ctx.globalAlpha = theme === "dark" ? alpha : alpha*.56;
+        ctx.fillStyle = theme === "dark" ? "#dce6fa" : "#303948";
         ctx.beginPath();
-        ctx.arc(x, y, size, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${warmth}, ${warmth}, ${Math.min(255, warmth + 10)}, ${alpha})`;
+        ctx.arc(x,y,r,0,2*Math.PI);
         ctx.fill();
-
-        // Softer glow for bright stars
-        if (mag < 1) {
-          ctx.beginPath();
-          ctx.arc(x, y, size * 3, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(${warmth}, ${warmth}, 255, ${alpha * 0.07})`;
-          ctx.fill();
+        if (r > 1.2) {
+          ctx.globalAlpha *= .44;
+          ctx.fillRect(x-r*3,y-.32,r*6,.64);
+          ctx.fillRect(x-.32,y-r*3,.64,r*6);
         }
+      };
+      for (let i=0; i < w*h/920; i++) star(rand()*w,rand()*h,.25+rand()**3*.74,.15+rand()**2*.6);
+      const centre = -35*Math.PI/180;
+      for (const [ra,dec,mag] of STARS) {
+        const a = (ra-14.3)*Math.PI/12, b = dec*Math.PI/180;
+        const z = Math.cos(b)*Math.cos(a);
+        const scale = Math.min(w,h)*.84 / (1+Math.sin(centre)*Math.sin(b)+Math.cos(centre)*z);
+        star(w*.35+scale*Math.cos(b)*Math.sin(a), h*.5+scale*(Math.cos(centre)*Math.sin(b)-Math.sin(centre)*z),
+          Math.max(.48,1.6-mag*.23),.72);
       }
-
-      animRef.current = requestAnimationFrame(draw);
     };
-
-    draw();
-
-    return () => {
-      running = false;
-      cancelAnimationFrame(animRef.current);
-      window.removeEventListener("resize", resize);
-    };
-  }, [theme]);
-
-  return (
-    <canvas
-      ref={canvasRef}
-      className="fixed inset-0 pointer-events-none z-0"
-    />
-  );
+    paint();
+    window.addEventListener("resize",paint);
+    return () => window.removeEventListener("resize",paint);
+  },[theme]);
+  return <motion.canvas style={{opacity}} className="stars" ref={ref} aria-hidden/>;
 };

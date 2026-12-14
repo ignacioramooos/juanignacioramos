@@ -1,0 +1,163 @@
+.bench-grid {
+  padding: clamp(32px, 3.1vw, 56px) 0;
+  display: grid;
+  grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.6fr);
+  grid-template-rows: auto 1fr;
+  column-gap: 6vw;
+  row-gap: 28px;
+}
+.bench-title > p:not(.instrument-label),
+.field-note,
+.layers p,
+.pendulum-settings > p {
+  color: hsl(var(--muted-foreground));
+  line-height: 1.6;
+  font-size: 16px;
+}
+.layers > div {
+  border-top: 1px solid var(--hair);
+}
+.layers button {
+  display: flex;
+  gap: 22px;
+  align-items: center;
+  width: 100%;
+  padding: 16px 0;
+  font-size: clamp(17px, 1.4vw, 23px);
+  letter-spacing: -0.025em;
+}
+.layers button:hover,
+.layers button[aria-expanded="true"] {
+  color: var(--signal);
+}
+.layers button span:first-child {
+  font:
+    12px ui-monospace,
+    monospace;
+  color: hsl(var(--muted-foreground));
+}
+.layers button span:last-child {
+  margin-left: auto;
+}
+.layers p {
+  padding: 0 10px 22px 36px;
+  font-size: 15px;
+}
+.assembly {
+  grid-column: 2;
+  grid-row: 1/3;
+  align-self: start;
+  min-width: 0;
+}
+.assembly > .relative {
+  background-image: radial-gradient(var(--hair) 0.6px, transparent 0.8px);
+  background-size: 18px 18px;
+}
+.assembly .view-mode {
+  padding: 10px;
+}
+.condenser {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.6;
+  max-height: 60svh;
+  touch-action: pan-y;
+  cursor: grab;
+}
+.condenser:active {
+  cursor: grabbing;
+}
+.assembly-slider,
+.assembly-hint {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  font-size: 14px;
+}
+.assembly-hint {
+  font-size: 13px;
+  color: hsl(var(--muted-foreground));
+  min-height: 46px;
+}
+.assembly-hint button {
+  min-height: 44px;
+  white-space: nowrap;
+  color: hsl(var(--foreground));
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--hair);
+}
+.field-note {
+  display: grid;
+  gap: 3vw;
+  grid-template-columns: 2fr 1fr 1fr 1.2fr;
+  align-items: end;
+  border-block: 1px solid var(--hair);
+  padding: 50px 0;
+  font-size: 14px;
+}
+.field-note h3,
+.field-note strong {
+  display: block;
+  color: hsl(var(--foreground));
+  font:
+    300 clamp(24px, 2.7vw, 48px)/1.2 "Space Grotesk",
+    sans-serif;
+  letter-spacing: -0.044em;
+  margin: 12px 0;
+}
+@media (max-width: 900px) {
+  .bench-grid {
+    grid-template-columns: 100%;
+    gap: 18px;
+    padding: 30px 0;
+  }
+  .bench-title h2 {
+    margin: 12px 0;
+  }
+  .bench-title > p:not(.instrument-label) {
+    font-size: 15px;
+  }
+  .assembly {
+    grid-area: auto;
+  }
+  .assembly-slider,
+  .assembly-hint {
+    gap: 10px;
+    font-size: 13px;
+  }
+  .field-note {
+    grid-template-columns: 1fr 1fr;
+  }
+  .field-note > div:first-child {
+    grid-column: span 2;
+  }
+}
+@media (max-width: 600px) {
+  .bench-grid {
+    padding-top: 20px;
+  }
+  .condenser {
+    aspect-ratio: 1.2;
+  }
+  .assembly-hint {
+    font-size: 12px;
+  }
+  .bench {
+    padding-top: 26px;
+  }
+  .bench header {
+    gap: 6px;
+  }
+  .field-note {
+    padding: 30px 0;
+  }
+}
+
+.bench {
+  --trace: #235894;
+}
+.dark .bench {
+  --trace: #99caff;
+}

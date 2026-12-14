@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, useCallback, ReactNode } from "react";
+import { createContext, useContext, useState, useCallback, useEffect, ReactNode } from "react";
 import { en, type Translations } from "./translations/en";
 import { es } from "./translations/es";
 
@@ -21,10 +21,11 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
     return navigator.language.startsWith("es") ? "es" : "en";
   });
 
+  useEffect(() => { document.documentElement.lang = lang; }, [lang]);
+
   const setLang = useCallback((l: Language) => {
     setLangState(l);
     localStorage.setItem("lang", l);
-    document.documentElement.lang = l;
   }, []);
 
   return (

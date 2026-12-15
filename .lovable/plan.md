@@ -7,7 +7,7 @@
 3. **"Drag to rotate".** The label and its arrows icon are removed. Dragging the Earth still works.
 4. **Logo.** The Saturn drawing is removed; "JIR" stays as the link to the top of the home page.
 5. **Orbit around the Earth.** The two rings and the travelling dot are removed. An orbit only appears as part of the hidden rocket (next point).
-6. **Hidden rocket, rebuilt in 3D.** Holding the mouse on your name for three seconds launches a small 3D rocket from Uruguay on the globe. It lifts off straight, tilts east, leaves a thin fading trail, passes behind the Earth and settles into an orbit that draws itself as it flies. After about one lap everything fades out and the globe returns to normal. I am including this because your orbit answer depends on it; reject the plan if you want the old rocket kept.
+6. **Hidden rocket, rebuilt in 3D.** Holding the mouse on your name for three seconds launches a small 3D rocket from Uruguay on the globe. It lifts off straight, tilts east, leaves a thin fading trail, passes behind the Earth and settles into an orbit that draws itself as it flies. After about one lap everything fades out and the globe returns to normal.
 7. **"The Path So Far".** The constellation chart and the slider stay as they are for now.
 
 ## Hidden surprises check

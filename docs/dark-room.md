@@ -2,6 +2,10 @@
 
 The landing page links three places in Juan’s story with a globe and a sky chart. The portfolio text stays in the existing sections and translation files. The experiments use local data and can run without access to Supabase.
 
+![Desktop homepage with an interactive Earth centred on Montevideo](previews/home.jpg)
+
+[Mobile homepage in Spanish](previews/mobile.jpg) · [Flight replay](previews/projects.jpg) · [Exploded condenser](previews/lab.jpg) · [Double pendulum](previews/pendulum.jpg)
+
 ## Exploring the site
 
 | Location | Interactions |

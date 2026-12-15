@@ -33,12 +33,9 @@ The code shows all five still connected: the key sequence that releases a storm 
 - Rocket: new `src/components/atlas/Launch.tsx`, loaded only when triggered (three.js is already installed and used by the lab). A transparent canvas over the globe with an orthographic camera matching the shader's 0.82 globe radius; a depth-only sphere hides the rocket behind the Earth. Rocket built from simple geometry (body, nose, fins), warm engine glow in `--signal`. Path: radial ascent from Montevideo's current projected position, gravity turn eastward, blend into a circular orbit; trail as a fading line. The globe turns to Montevideo first if another city is selected.
 - `src/components/EasterEggs.tsx`: the name hover trigger fires the new launch on the home page instead of the 2D rocket. Other surprises untouched. With reduced motion, the orbit line fades in and out without the flight.
 - Project memory for the interactive elements is updated to describe the new rocket.
+- A long press on name to launch the rocket on phones, where there is no mouse.
 
 ## Checks
 
 - Tests for the globe views.
-- In the browser at phone and desktop sizes: three dots visible in each view, switching by arrows, keys, buttons, slider and dot tap, dragging, page scrolling over the globe, and the rocket launch from start to fade-out.
-
-## Optional ideas
-
-- A long press on your name to launch the rocket on phones, where there is no mouse.
+- In the browser at phone and desktop sizes: three dots visible in each view, switching by arrows, keys, buttons, slider and dot tap, dragging, page scrolling over the globe, and the rocket launch from start to fade-out.  

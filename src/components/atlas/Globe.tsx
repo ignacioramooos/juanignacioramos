@@ -1,18 +1,19 @@
-import { useEffect, useRef } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { softwareGlobe } from "./skyFallback";
-import { createEarth, places, project } from "./earth";
+import { createEarth, places, project, view as centre } from "./earth";
 
-const centre = (index: number) => ({ lon: places[index].lon - 12, lat: places[index].lat + (index ? -8 : 20) });
+const Launch = lazy(() => import("./Launch"));
 
 export function Globe({ index, select }: { index: number; select: (i: number) => void }) {
   const { lang } = useLanguage();
   const reduce = useReducedMotion();
   const fallback = useRef<HTMLCanvasElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
-  const hotspot = useRef<HTMLDivElement>(null);
-  const satellite = useRef<SVGGElement>(null);
+  const pins = useRef<(HTMLDivElement | null)[]>([]);
+  const live = useRef({ yaw: 0, lat: 0 });
+  const [launching, setLaunching] = useState(false);
   const viewport = useRef<HTMLDivElement>(null);
   const target = useRef({ ...centre(0), index: 0 });
   const invalidate = useRef(() => {});
@@ -22,6 +23,16 @@ export function Globe({ index, select }: { index: number; select: (i: number) =>
     target.current = { ...centre(index), index };
     invalidate.current();
   }, [index]);
+
+  // The hidden rocket: turn back to Montevideo, then fly.
+  useEffect(() => {
+    const go = () => {
+      select(0);
+      setLaunching(true);
+    };
+    window.addEventListener("jir:launch", go);
+    return () => window.removeEventListener("jir:launch", go);
+  }, [select]);
 
   useEffect(() => {
     const el = canvas.current!;
@@ -70,14 +81,15 @@ export function Globe({ index, select }: { index: number; select: (i: number) =>
       if (earth) earth.draw(yaw, lat, time);
       else software?.draw(yaw, lat, !!drag.current);
       node.classList.toggle("atlas-flat", !earth);
-      const marker = project(places[aim.index], yaw, lat);
-      const pin = hotspot.current!;
-      pin.style.opacity = String(Math.min(1, Math.max(0, marker.z * 6)));
-      pin.style.transform = "translate(" + (50 + 41 * marker.x) + "%," + (50 - 41 * marker.y) + "%)";
-      const angle = time * 0.24 + 2.58;
-      const orb = satellite.current!;
-      orb.setAttribute("transform", "translate(" + 600 * Math.cos(angle) + " " + 130 * Math.sin(angle) + ")");
-      orb.style.opacity = Math.sin(angle) < 0 && Math.abs(Math.cos(angle)) < 0.68 ? "0" : "1";
+      live.current = { yaw, lat };
+      places.forEach((place, i) => {
+        const pin = pins.current[i];
+        if (!pin) return;
+        const marker = project(place, yaw, lat);
+        pin.style.opacity = String(Math.min(1, Math.max(0, marker.z * 6)));
+        pin.style.visibility = marker.z > 0.02 ? "visible" : "hidden";
+        pin.style.transform = "translate(" + (50 + 41 * marker.x) + "%," + (50 - 41 * marker.y) + "%)";
+      });
       if (!reduce && earth) schedule();
     };
     const size = new ResizeObserver(() => {
@@ -149,27 +161,28 @@ export function Globe({ index, select }: { index: number; select: (i: number) =>
         invalidate.current();
       }}
     >
-      <svg className="orbit" viewBox="-500 -500 1000 1000" aria-hidden>
-        <g fill="none" stroke="currentColor">
-          <path d="M-600 0a600 130 0 0 1 1200 0" opacity=".48" transform="rotate(-32)" />
-          <ellipse rx="540" ry="258" opacity=".33" strokeDasharray="3 7" transform="rotate(36)" />
-        </g>
-      </svg>
       <canvas ref={canvas} aria-hidden />
       <canvas ref={fallback} className="software-earth" aria-hidden />
-      <svg className="orbit" viewBox="-500 -500 1000 1000" aria-hidden>
-        <g transform="rotate(-32)">
-          <path d="M-600 0a600 130 0 0 0 1200 0" fill="none" stroke="#eedaba" strokeWidth="1.15" opacity=".72" />
-          <g ref={satellite}>
-            <circle r="12" fill="none" stroke="var(--signal)" opacity=".6" />
-            <circle r="5" fill="var(--signal)" />
-          </g>
-        </g>
-      </svg>
-      <div ref={hotspot} aria-hidden className="atlas-pin">
-        <i />
-        <span>{places[index].name}</span>
-      </div>
+      {launching && (
+        <Suspense fallback={null}>
+          <Launch view={live} still={!!reduce} done={() => setLaunching(false)} />
+        </Suspense>
+      )}
+      {places.map((place, i) => (
+        <div key={place.name} ref={(node) => (pins.current[i] = node)} className="atlas-pin" data-active={i === index}>
+          <button
+            aria-label={place.name}
+            aria-pressed={i === index}
+            tabIndex={i === index ? -1 : 0}
+            onPointerDown={(e) => e.stopPropagation()}
+            onDoubleClick={(e) => e.stopPropagation()}
+            onKeyDown={(e) => e.stopPropagation()}
+            onClick={() => select(i)}
+          />
+          <i aria-hidden />
+          {i === index && <span aria-hidden>{place.name}</span>}
+        </div>
+      ))}
     </div>
   );
 }

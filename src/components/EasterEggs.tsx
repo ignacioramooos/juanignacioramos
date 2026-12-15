@@ -24,7 +24,8 @@
  *     → Investment Research card crashes down then bounces back
  *
  *  4. Hover over your name in the header for 3 seconds
- *     → A rocket launches from bottom to top with smoke trail
+ *     → A 3D rocket lifts off from Montevideo on the globe and enters orbit
+ *       (long press on touch screens)
  *
  *  5. Console Easter Egg (passive — always active)
  *     → Opening DevTools reveals ASCII art + challenge
@@ -81,17 +82,6 @@ const KonamiRocket = ({ delay }: { delay: number }) => {
   );
 };
 
-/** Smoke puff for the name-hover rocket trail */
-const SmokePuff = ({ index }: { index: number }) => (
-  <motion.div
-    className="absolute left-1/2 -translate-x-1/2 rounded-full bg-muted-foreground/40 pointer-events-none"
-    style={{ width: 8 + index * 4, height: 8 + index * 4, bottom: -index * 14 }}
-    initial={{ opacity: 0.7, scale: 1 }}
-    animate={{ opacity: 0, scale: 2.5, y: 20 }}
-    transition={{ duration: 1.2, delay: index * 0.08, ease: "easeOut" }}
-  />
-);
-
 // ─── Main component ───────────────────────────────────────────────────────────
 
 export const EasterEggs = ({ servicesOnly = false }: {servicesOnly?:boolean}) => {
@@ -107,10 +97,6 @@ export const EasterEggs = ({ servicesOnly = false }: {servicesOnly?:boolean}) =>
   // 3. Market crash
   const [showCrash, setShowCrash] = useState(false);
   const crashLocked = useRef(false);
-
-  // 4. Name hover rocket
-  const [showNameRocket, setShowNameRocket] = useState(false);
-  const nameHoverTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // ── 5. Console Easter Egg ────────────────────────────────────────────────
   // taste-skill-ignore — DevTools console styling only, never rendered to the page
@@ -184,28 +170,33 @@ export const EasterEggs = ({ servicesOnly = false }: {servicesOnly?:boolean}) =>
     return () => window.removeEventListener("keydown", handler);
   }, [triggerMarketCrash]);
 
-  // ── 4. Name hover — wire up listener ──────────────────────────────────────
-  const handleNameEnter = useCallback(() => {
-    nameHoverTimer.current = setTimeout(() => {
-      setShowNameRocket(true);
-      setTimeout(() => setShowNameRocket(false), 4000);
-    }, 3000);
-  }, []);
-
-  const handleNameLeave = useCallback(() => {
-    if (nameHoverTimer.current) clearTimeout(nameHoverTimer.current);
-  }, []);
-
+  // ── 4. Name hold — 3 s with a mouse, a long press on touch ────────────────
+  // Fires the 3D launch from Montevideo; the globe listens for the event.
   useEffect(() => {
     const el = document.querySelector<HTMLElement>('[data-easter-egg="header-name"]');
     if (!el) return;
-    el.addEventListener("mouseenter", handleNameEnter);
-    el.addEventListener("mouseleave", handleNameLeave);
-    return () => {
-      el.removeEventListener("mouseenter", handleNameEnter);
-      el.removeEventListener("mouseleave", handleNameLeave);
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const disarm = () => clearTimeout(timer);
+    const arm = (e: PointerEvent) => {
+      disarm();
+      timer = setTimeout(
+        () => window.dispatchEvent(new Event("jir:launch")),
+        e.pointerType === "mouse" ? 3000 : 700,
+      );
     };
-  }, [handleNameEnter, handleNameLeave]);
+    const menu = (e: Event) => e.preventDefault();
+    el.addEventListener("pointerenter", arm);
+    el.addEventListener("pointerleave", disarm);
+    el.addEventListener("pointercancel", disarm);
+    el.addEventListener("contextmenu", menu);
+    return () => {
+      disarm();
+      el.removeEventListener("pointerenter", arm);
+      el.removeEventListener("pointerleave", disarm);
+      el.removeEventListener("pointercancel", disarm);
+      el.removeEventListener("contextmenu", menu);
+    };
+  }, []);
 
   // ── 2. Footer year click ──────────────────────────────────────────────────
   const handleFooterClick = useCallback(() => {
@@ -233,24 +224,6 @@ export const EasterEggs = ({ servicesOnly = false }: {servicesOnly?:boolean}) =>
               <KonamiRocket key={i} delay={i * 0.15} />
             ))}
           </div>
-        )}
-      </AnimatePresence>
-
-      {/* ── Easter Egg 4: Name-hover rocket launch ────────────────────────── */}
-      <AnimatePresence>
-        {showNameRocket && (
-          <motion.div
-            className="fixed left-1/2 z-[9999] pointer-events-none select-none"
-            style={{ bottom: 0, x: "-50%" }}
-            initial={{ y: 0, opacity: 1 }}
-            animate={{ y: "-115vh", opacity: [1, 1, 1, 0] }}
-            transition={{ duration: 3.2, ease: [0.2, 0, 0.8, 1] }}
-          >
-            <Rocket size={24} className="text-foreground -rotate-45" />
-            {[...Array(10)].map((_, i) => (
-              <SmokePuff key={i} index={i} />
-            ))}
-          </motion.div>
         )}
       </AnimatePresence>
 

@@ -32,9 +32,6 @@ export const Hero = ({ index, select }: { index: number; select: (i: number) => 
     <section className="opening">
       <div className="signature">
         <p className="eyebrow">
-          <svg aria-hidden viewBox="0 0 24 24" width="21" height="21" fill="currentColor">
-            <path d="M12 0C13 10 14 11 24 12C14 13 13 14 12 24C11 14 10 13 0 12C10 11 11 10 12 0Z" />
-          </svg>
           {t.about.motto}
         </p>
         <h1>
@@ -44,13 +41,6 @@ export const Hero = ({ index, select }: { index: number; select: (i: number) => 
       </div>
       <div className="world">
         <Globe index={index} select={select} />
-        <span className="drag-label">
-          <svg viewBox="0 0 28 14" width="26" height="14" fill="none" stroke="currentColor" aria-hidden>
-            <path d="M5 3L1 7L5 11 M1 7H8 M23 3L27 7L23 11 M27 7H20" />
-            <circle cx="14" cy="7" r="4" />
-          </svg>
-          {es ? "Arrastrá para girar" : "Drag to rotate"}
-        </span>
       </div>
       <div className="opening-foot">
         <a href="#about" className="enter">

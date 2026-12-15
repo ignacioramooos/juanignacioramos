@@ -1,5 +1,12 @@
 # Roadmap
 
+## Globe, logo and hidden rocket (15 Dec) — DONE
+- [x] Three city dots visible in every view; switching by arrows, keys, buttons, slider and dot tap.
+- [x] Removed star before "Mens et Manus", "Drag to rotate" label, Saturn logo, orbit rings and satellite.
+- [x] Hidden rocket rebuilt as a 3D launch from Montevideo into orbit (mouse hold 3 s, long press on phones).
+- [x] All five hidden surprises triggered and confirmed in the browser.
+- [ ] Pending Juan's choice: what replaces the constellation chart (slider stays).
+
 ## iPhone touch correction
 - [x] Suppress native highlights and selection on the globe and other custom gesture surfaces.
 - [x] Gate desktop hover styling across shared controls, journey, projects, lab, and gallery.

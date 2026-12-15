@@ -7,6 +7,22 @@ export const places = [
   { name: "Cannes", lat: 43.55, lon: 7.02, zone: "Europe/Paris" },
 ];
 
+const unit = (p: { lat: number; lon: number }) => [
+  Math.cos(p.lat * rad) * Math.cos(p.lon * rad),
+  Math.cos(p.lat * rad) * Math.sin(p.lon * rad),
+  Math.sin(p.lat * rad),
+];
+
+/** Where the globe faces for a place: leaning toward it, with the other two still on the visible side. */
+export function view(index: number) {
+  const sum = [0, 0, 0];
+  places.forEach((p, i) => unit(p).forEach((v, k) => (sum[k] += v * (i === index ? 2 : 1))));
+  return {
+    lon: Math.atan2(sum[1], sum[0]) / rad,
+    lat: Math.asin(sum[2] / Math.hypot(...sum)) / rad,
+  };
+}
+
 export function project(place: (typeof places)[number], lon: number, lat: number) {
   const a = place.lat * rad,
     b = (place.lon - lon) * rad,

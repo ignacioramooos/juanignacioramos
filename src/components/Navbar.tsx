@@ -103,19 +103,6 @@ export const Navbar = () => {
           if (pathname === "/") window.scrollTo({ top: 0 });
         }}
       >
-        <svg width="38" height="38" viewBox="0 0 40 40" fill="none" aria-hidden>
-          <circle cx="20" cy="20" r="12.8" stroke="currentColor" strokeWidth="1.5" />
-          <ellipse
-            cx="20"
-            cy="20"
-            rx="21"
-            ry="5.6"
-            transform="rotate(-40 20 20)"
-            stroke="currentColor"
-            strokeWidth="1.2"
-          />
-          <circle cx="32" cy="5.5" r="2.5" fill="var(--signal)" />
-        </svg>
         JIR
       </Link>
       <div className="hidden md:flex items-center gap-[clamp(16px,2.5vw,48px)]">

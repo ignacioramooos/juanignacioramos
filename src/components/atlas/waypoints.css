@@ -30,7 +30,7 @@
   display: block;
   margin-bottom: 8px;
 }
-.stops button:is([aria-pressed="true"], :hover) {
+.stops button[aria-pressed="true"] {
   color: hsl(var(--foreground));
 }
 .stops button[aria-pressed="true"] span {
@@ -53,9 +53,7 @@
   padding: 8px 0;
   border-bottom: 1px solid var(--hair);
 }
-.journal-entry a:hover {
-  border-color: currentColor;
-}
+
 .waypoints input {
   margin-top: 36px !important;
 }
@@ -141,4 +139,9 @@
     width: 32px;
     height: 32px;
   }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .stops button:hover { color: hsl(var(--foreground)); }
+  .journal-entry a:hover { border-color: currentColor; }
 }

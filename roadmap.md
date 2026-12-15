@@ -1,5 +1,13 @@
 # Roadmap
 
+## iPhone touch correction
+- [x] Suppress native highlights and selection on the globe and other custom gesture surfaces.
+- [x] Gate desktop hover styling across shared controls, journey, projects, lab, and gallery.
+- [x] Keep globe location buttons at least 44px on mobile and landscape.
+- [x] Verify mobile/desktop gestures, navigation, keyboard focus, and layout at 320, 360, 402, 844, and 1280px; check Projects and Lab canvases.
+- [x] Read other paths: shared navigation/buttons, private slide/document viewers, gallery gestures, and journey controls. Shared tap/hover rules cover these; gallery and custom canvases also received scoped protection. No server or stored-data changes apply to this visual rule.
+- [ ] Confirm the blue rectangle is gone on Juan’s iPhone after the updated site is available.
+
 ## Rediseño visual (skills de diseño) — COMPLETO
 - [x] Dirección "dark room" (design-taste-frontend, seed 1817372739): starfield como sala oscura, contenido como piezas iluminadas.
 - [x] Hero: solo tipografía grande + starfield, texto en las cuatro esquinas, sin fotos.

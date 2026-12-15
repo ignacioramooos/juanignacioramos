@@ -106,7 +106,24 @@
 
 /* Smooth scrolling */
 html {
+  -webkit-tap-highlight-color: transparent;
   scroll-behavior: smooth;
+}
+
+/* Controls provide their own press feedback; content stays selectable. */
+button, [role="button"], summary {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+button, a, [role="button"], summary { touch-action: manipulation; }
+a:active { opacity: 0.75; }
+/* Custom canvases retain page scrolling and browser pinch zoom. */
+.flight-sky, .condenser {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 /* Custom scrollbar */
@@ -120,8 +137,10 @@ html {
   background: hsl(var(--muted-foreground) / 0.3);
   border-radius: 3px;
 }
-::-webkit-scrollbar-thumb:hover {
-  background: hsl(var(--muted-foreground) / 0.5);
+@media (hover: hover) and (pointer: fine) {
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground) / 0.5);
+  }
 }
 
 /* Trajectory animation */
@@ -182,9 +201,11 @@ html {
   box-shadow: 0 0 12px hsl(var(--foreground) / 0.03);
   transition: background 0.3s, border-color 0.3s;
 }
-.glass-pill:hover {
-  background: hsl(var(--foreground) / 0.08);
-  border-color: hsl(var(--foreground) / 0.12);
+@media (hover: hover) and (pointer: fine) {
+  .glass-pill:hover {
+    background: hsl(var(--foreground) / 0.08);
+    border-color: hsl(var(--foreground) / 0.12);
+  }
 }
 
 /* Opaque content block to fully obscure stars */

@@ -46,9 +46,7 @@
   color: var(--signal);
   text-underline-offset: 5px;
 }
-.gallery-line .journal-link:hover {
-  text-decoration: underline;
-}
+
 .gallery-line .journal-link,
 .gallery-line time {
   display: block;
@@ -92,7 +90,6 @@
   cursor: zoom-in;
   outline-offset: -4px;
 }
-.filmstrip button:hover,
 .filmstrip [aria-current="true"] {
   opacity: 1;
 }
@@ -134,9 +131,7 @@
   place-items: center;
   color: hsl(var(--foreground));
 }
-.photo-controls button:hover {
-  color: var(--signal);
-}
+
 .gallery-page dialog {
   margin: 0;
   max-width: none;
@@ -208,4 +203,10 @@
     flex-direction: column-reverse;
     align-items: start;
   }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .gallery-line .journal-link:hover { text-decoration: underline; }
+  .filmstrip button:hover { opacity: 1; }
+  .photo-controls button:hover { color: var(--signal); }
 }

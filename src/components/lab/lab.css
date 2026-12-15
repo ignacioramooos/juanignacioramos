@@ -26,7 +26,6 @@
   font-size: clamp(17px, 1.4vw, 23px);
   letter-spacing: -0.025em;
 }
-.layers button:hover,
 .layers button[aria-expanded="true"] {
   color: var(--signal);
 }
@@ -61,7 +60,7 @@
   width: 100%;
   aspect-ratio: 1.6;
   max-height: 60svh;
-  touch-action: pan-y;
+  touch-action: pan-y pinch-zoom;
   cursor: grab;
 }
 .condenser:active {
@@ -160,4 +159,8 @@
 }
 .dark .bench {
   --trace: #99caff;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .layers button:hover { color: var(--signal); }
 }

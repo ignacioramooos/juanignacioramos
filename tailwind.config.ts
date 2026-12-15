@@ -3,6 +3,8 @@ import animate from "tailwindcss-animate";
 
 export default {
   darkMode: ["class"],
+  // Touch taps must not leave desktop hover styling stuck on controls.
+  future: { hoverOnlyWhenSupported: true },
   content: ["./pages/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./app/**/*.{ts,tsx}", "./src/**/*.{ts,tsx}"],
   prefix: "",
   theme: {

@@ -35,3 +35,4 @@
 - [x] About: quitar foto bajo "Mind and Hand" (la foto de Space Camp solo en Featured In).
 - [x] Educación: agregar bloque Lycée Stanislas CPGE MPSI (actual, Cannes), mantener Next Chapter.
 - [x] Aplicar dirección "dark room" al resto del sitio (Services, Blog, Lab, Ideas, Documents rediseñados; Contact/Projects ya usaban secciones nuevas; Resume queda estilo Harvard a propósito).
+- [x] Merge Echo into Cor Ad Cor everywhere (Echo was its beta), then publish

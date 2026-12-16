@@ -17,7 +17,8 @@ export const projects: ProjectItem[] = [
       "Proyecto en desarrollo en coradcor.org. Un espacio privado y gratuito para escribir sobre lo que pesa, reflexionar a tu ritmo y pedir escucha humana solo cuando quieras. Separa a quienes buscan apoyo de los oyentes capacitados. Mantiene límites claros y usa la IA solo para practicar. No ofrece terapia ni atención de crisis ni reemplaza a las personas.",
     description:
       "Active-development project at coradcor.org: a private, free, human-first room for writing what feels heavy, reflecting at your own pace, and asking for real human listening only when you want it. The design separates Seekers from trained Listeners, keeps strong safety boundaries, and treats AI only as a bounded practice aid — never as therapy, crisis care, or a replacement for people.",
-    tags: ["React", "TypeScript", "Privacy", "Peer Support", "Safety"],
+    tags: ["React", "TypeScript", "Privacy", "Peer Support", "Safety", "Non-profit"],
+    featured: true,
     status: "Active development",
     url: "https://coradcor.org",
     category: "software",

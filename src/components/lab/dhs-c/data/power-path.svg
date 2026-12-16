@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 610" width="1000" height="610" role="img" aria-labelledby="circuitTitle">
+<title id="circuitTitle">DHS-C R2 power routing and control diagram. K1 shown released.</title>
+<defs>
+ <style>
+ .powerpath text{font:17px system-ui,sans-serif;fill:#102a44}
+ .powerpath .small{font:14px monospace;fill:#476987;letter-spacing:.5px}
+ .powerpath .title{font:bold 22px system-ui,sans-serif}
+ .powerpath .t{font-weight:700}
+ .powerpath .c{fill:#fff;stroke:#9aafc3;stroke-width:1.6}
+ .powerpath .wire{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+ .powerpath .off{stroke-dasharray:6 7;opacity:.4}
+ </style>
+ <marker id="tip" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#245af1"/></marker>
+</defs>
+<g class="powerpath">
+ <rect width="1000" height="610" rx="18" fill="#f3f7fb"/>
+ <text class="title" x="30" y="42">DHS-C   /   R2 power paths</text>
+ <text class="small" text-anchor="end" x="970" y="41">FUNCTIONAL DIAGRAM   ·   COMMON RETURN OMITTED</text>
+ <g class="wire" stroke="#245af1" marker-end="url(#tip)">
+  <path d="M132 143H168"/><path d="M308 143H354"/><path d="M648 143H686"/>
+  <path d="M780 143H804V99H827"/><path d="M780 143H827"/><path d="M804 143V187H827"/>
+  <path d="M173 349H223"/><path d="M352 349H398"/><path d="M557 349H602"/>
+  <path d="M744 349H793"/><path d="M875 381V435"/><path d="M498 381V435"/>
+ </g>
+ <rect class="c" x="30" y="114" width="102" height="58" rx="7"/>
+ <text class="t" x="81" y="149" text-anchor="middle">J1 · PV</text>
+ <rect class="c" x="170" y="110" width="138" height="66" rx="7"/>
+ <text x="239" y="136" text-anchor="middle" class="t">M1 · Solar</text>
+ <text x="239" y="158" text-anchor="middle">charger</text>
+ <rect class="c" x="356" y="114" width="84" height="58" rx="7"/>
+ <text x="398" y="137" class="t" text-anchor="middle">K2</text>
+ <text x="398" y="159" class="small" text-anchor="middle">CHARGE</text>
+ <rect class="c" x="688" y="114" width="92" height="58" rx="7"/>
+ <text x="734" y="137" class="t" text-anchor="middle">K3</text>
+ <text x="734" y="159" class="small" text-anchor="middle">LOAD</text>
+ <rect x="455" y="73" width="211" height="156" fill="#fff" stroke="#9aafc3" rx="9"/>
+ <text x="560" y="99" text-anchor="middle" class="t">K1 · Transfer</text>
+ <g class="wire" stroke="#009481"><path d="M440 143H487L523 123V254"/></g>
+ <g class="wire" stroke="#bf6b1d"><path d="M688 143H636L600 167V254"/></g>
+ <g fill="#264863"><circle cx="487" cy="143" r="4"/><circle cx="636" cy="143" r="4"/><circle cx="523" cy="123" r="4"/><circle cx="600" cy="167" r="4"/></g>
+ <text class="small" x="475" y="191">3</text><text class="small" x="631" y="191">4</text>
+ <text x="561" y="214" text-anchor="middle" class="small">REST</text>
+ <g class="wire" stroke="#476987"><path d="M492 275H90V316"/><path d="M600 297H110V316"/></g>
+ <rect x="460" y="252" width="92" height="44" rx="7" fill="#d5f3eb"/><text x="506" y="280" text-anchor="middle" class="t">J2 · A</text>
+ <rect x="566" y="252" width="94" height="44" rx="7" fill="#ffecd3"/><text x="613" y="280" text-anchor="middle" class="t">J3 · B</text>
+ <text class="small" x="31" y="261">FUSED BATTERY FEEDS</text>
+ <g text-anchor="middle">
+  <rect class="c" x="829" y="80" width="147" height="38" rx="6"/><text x="902" y="105">F1 · K4 · Pump</text>
+  <rect class="c" x="829" y="124" width="147" height="38" rx="6"/><text x="902" y="149">F2 · K5 · Heat</text>
+  <rect class="c" x="829" y="168" width="147" height="38" rx="6"/><text x="902" y="193">F3 · K6 · TEC</text>
+  <rect class="c" x="30" y="317" width="143" height="64" rx="7"/><text x="102" y="344" class="t">D1 + D2</text><text x="102" y="365">Diode OR</text>
+  <rect class="c" x="225" y="317" width="127" height="64" rx="7"/><text x="288" y="344" class="t">F4 · AUX</text><text x="288" y="365">Coil rail</text>
+  <rect class="c" x="400" y="317" width="157" height="64" rx="7"/><text x="479" y="344" class="t">M2 · Buck</text><text x="479" y="365">5 V logic rail</text>
+  <rect class="c" x="604" y="317" width="140" height="64" rx="7"/><text x="674" y="344" class="t">U1 · Nano</text><text x="674" y="365">Sequencer</text>
+  <rect class="c" x="795" y="317" width="181" height="64" rx="7"/><text x="886" y="344" class="t">U2 · ULN2803A</text><text x="886" y="365">Six coil sinks</text>
+  <rect x="398" y="437" width="238" height="58" rx="8" fill="#dfebff"/>
+  <text x="517" y="461" class="t">J9–J14 · Inputs / I/O</text><text x="517" y="482">Level, light, temperature</text>
+  <rect x="710" y="437" width="266" height="58" rx="8" fill="#dfebff"/>
+  <text x="843" y="461" class="t">K1–K6 · Coils</text><text x="843" y="482">J7 permits K5, J8 permits K6</text>
+ </g>
+ <path class="wire" stroke="#245af1" d="M637 466H674V383" marker-end="url(#tip)"/>
+ <text class="t" x="32" y="436">K1 released</text><text x="32" y="459">A charges, B supplies the bus.</text>
+ <text class="t" x="32" y="491">K1 energized</text><text x="32" y="514">B charges, A supplies the bus.</text>
+ <path d="M30 542H970" stroke="#b9cadb"/>
+ <text x="30" y="572">Open K2 and K3 and verify release before switching K1. Confirm transfer before reconnecting loads.</text>
+</g>
+</svg>

@@ -1,0 +1,46 @@
+Reference,Function,Package_or_interface,Pin_count,X_mm,Y_mm,Width_mm,Depth_mm
+J1,PV input,terminal,2,17,8,10.16,8
+J2,Bank A,terminal,2,48,8,10.16,8
+J3,Bank B,terminal,2,76,8,10.16,8
+J4,Pump,terminal,2,117,8,10.16,8
+J5,Heat,terminal,2,148,8,10.16,8
+J6,TEC,terminal,2,179,8,10.16,8
+M1,Solar charger,charger,4,26,66,44,28
+M2,5 V buck,buck,4,26,105,44,24
+K1,Bank transfer,transfer,8,62,34,29,22
+K2,Charge,relay,4,28,34,21,18
+K3,Bus,relay,4,93,34,21,18
+K4,Pump,relay,4,119,34,21,18
+K5,Heaters,relay,4,150,34,21,18
+K6,Peltier,relay,4,181,34,21,18
+F1,PF branch,fuse,2,117,54,19,6
+F2,HF branch,fuse,2,148,54,19,6
+F3,TF branch,fuse,2,179,54,19,6
+D1,OR A,diode,2,57,57,11,3.2
+D2,OR B,diode,2,57,64,11,3.2
+F4,Control,fuse,2,60,75,19,6
+D3,Pump clamp,diode,2,117,18,11,3.2
+J7,Wet + thermal loop,terminal,2,148,70,10.16,8
+J8,Flow + thermal loop,terminal,2,179,70,10.16,8
+U1,Nano,nano,30,102,108,45,19
+U2,ULN2803A,dip,18,101,77,23,10
+RN1,6 × 47k pull-down,array,7,101,91,18,3
+R1,12k,resistor,2,62,88,11,3.2
+R2,4k7,resistor,2,62,94,11,3.2
+C1,100n,ceramic,2,72,91,3.54,3.2
+R3,12k,resistor,2,62,104,11,3.2
+R4,4k7,resistor,2,62,110,11,3.2
+C3,100n,ceramic,2,72,107,3.54,3.2
+C2,100n,ceramic,2,119,122,3.54,3.2
+C4,100u,cap,2,131,110,4.5,3.2
+C5,220u,cap,2,58,119,4.5,3.2
+J9,Levels,header,4,23,133,10.16,5
+J10,Light + heat,header,4,48,133,10.16,5
+J11,Telemetry,header,6,80,133,15.24,5
+J12,Service,header,4,105,133,10.16,5
+J13,Indicators,header,5,141,133,12.7,5
+J14,Flow / hot,header,4,175,133,10.16,5
+R5,1k,resistor,2,139,121,11,3.2
+R6,1k,resistor,2,170,110,11,3.2
+LD1,Power,led,2,183,110,3.54,3.2
+SW1,Reset,switch,2,178,91,7,7

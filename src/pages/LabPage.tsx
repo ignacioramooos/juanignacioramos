@@ -1,14 +1,18 @@
+import { lazy, Suspense } from "react";
 import { Navbar } from "@/components/Navbar";
 import { motion, useReducedMotion } from "framer-motion";
 import { useSearchParams } from "react-router-dom";
 import { Pendulum } from "@/components/lab/Pendulum";
-import { Distiller } from "@/components/lab/Distiller";
 import "@/components/flight/flight.css";
 import "@/components/lab/lab.css";
 import { SEOHead } from "@/components/SEOHead";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useLanguage } from "@/i18n/LanguageContext";
+
+const DhscExplorer = lazy(() =>
+  import("@/components/lab/dhs-c/DhscExplorer").then((m) => ({ default: m.DhscExplorer })),
+);
 
 interface LabEntry {
   id: string;
@@ -52,7 +56,7 @@ const LabPage = () => {
           <header>
             <h1>{es ? "Laboratorio" : "Lab"}</h1>
             <div className="work-filters">
-              {(es ? ["01 / Destilador", "02 / Doble péndulo"] : ["01 / Distiller", "02 / Double pendulum"]).map(
+              {(es ? ["01 / Destilador DHS-C", "02 / Doble péndulo"] : ["01 / DHS-C Distiller", "02 / Double pendulum"]).map(
                 (name, i) => (
                   <button
                     key={i}
@@ -65,7 +69,19 @@ const LabPage = () => {
               )}
             </div>
           </header>
-          {tab === 0 ? <Distiller /> : <Pendulum />}
+          {tab === 0 ? (
+            <Suspense
+              fallback={
+                <div className="py-24 text-center text-sm text-muted-foreground">
+                  {es ? "Cargando explorador 3D…" : "Loading 3D explorer…"}
+                </div>
+              }
+            >
+              <DhscExplorer />
+            </Suspense>
+          ) : (
+            <Pendulum />
+          )}
           <div className="pt-24 max-w-4xl mx-auto">
             <h2>{es ? "Cuaderno" : "Notebook"}</h2>
             <p className="text-lg text-muted-foreground max-w-2xl leading-relaxed mb-8">

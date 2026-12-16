@@ -46,19 +46,20 @@ export const projects: ProjectItem[] = [
   },
   {
     experiment: "/lab",
-    links: [
-      { label: "R2 PCB Inspector", labelEs: "Inspector PCB R2", to: "/lab#dhsc-pcb" },
-      { label: "Duty-Cycle Lab", labelEs: "Ciclo y calorimetría", to: "/lab#dhsc-energy" },
-      { label: "Build Log", labelEs: "Bitácora", to: "/lab#dhsc-workshop" },
-    ],
     title: "DHS-C — Hybrid Solar Distiller v2.0",
     titleEs: "DHS-C — Destilador solar híbrido v2.0",
     descriptionEs:
-      "Segunda generación del destilador, documentada como proyecto final de ingeniería. Rediseñé el condensador, combiné energía solar térmica y refrigeración termoeléctrica y registré ensayos de banco del equipo en funcionamiento. Es un paso hacia un dispositivo para uso doméstico diario.",
+      "Segunda generación del destilador, documentada como proyecto final de ingeniería en UdelaR. Combina evaporación solar térmica, condensación activa con celdas Peltier refrigeradas por agua, memoria técnica de 12 capítulos y la propuesta del controlador R2 de 4 capas.",
     description:
-      "Second-generation build of the solar distiller, documented as a full final engineering project: a redesigned condenser module, hybrid solar-thermal plus thermoelectric operation, and recorded bench tests of the working unit. It carries the 2020 proof of concept toward a device sized for real daily household use.",
-    tags: ["Thermodynamics", "Condenser Design", "Peltier Cells", "Prototyping"],
+      "Second-generation build of the solar distiller, documented as a final engineering project at UdelaR: a water-cooled thermoelectric condenser head, hybrid solar-thermal operation, recorded bench tests, a 12-chapter engineering dossier, and the proposed 4-layer R2 carrier PCB.",
+    tags: ["Thermodynamics", "Three.js CAD", "Peltier Cells", "KiCad R2 PCB", "Prototyping"],
     category: "engineering",
+    stations: [
+      { label: "R2 PCB inspector", labelEs: "Inspector PCB R2", to: "/lab?part=board#pcb" },
+      { label: "Duty & calorimetry", labelEs: "Ciclo y calorimetría", to: "/lab#energy" },
+      { label: "Build log", labelEs: "Bitácora", to: "/lab#build-log" },
+      { label: "Engineering dossier", labelEs: "Memoria técnica", to: "/lab#manual" },
+    ],
   },
   {
     title: "MUN Technical Integration",
@@ -81,7 +82,7 @@ export interface ProjectItem {
   tags: string[];
   category: string;
   experiment?: string;
-  links?: { label: string; labelEs?: string; to: string }[];
+  stations?: { label: string; labelEs: string; to: string }[];
   featured?: boolean;
   status?: string;
   url?: string;

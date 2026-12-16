@@ -215,11 +215,6 @@ a:active { opacity: 0.75; }
   z-index: 1;
 }
 
-/* Safe area padding for mobile bottom nav */
-.pb-safe {
-  padding-bottom: env(safe-area-inset-bottom, 0px);
-}
-
 /* ---- Dark Room design layer ---- */
 /* Easing tokens (emil-design-eng): strong custom curves, never plain ease-in on UI */
 :root {

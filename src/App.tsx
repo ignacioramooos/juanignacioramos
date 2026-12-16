@@ -10,7 +10,6 @@ import { StarfieldBackground } from "@/components/StarfieldBackground";
 import { AnimatePresence, MotionConfig } from "framer-motion";
 import { PageTransition } from "@/components/PageTransition";
 import Index from "./pages/Index";
-import { MobileBottomNav } from "@/components/MobileBottomNav";
 
 const ProtectedRoute = lazy(() =>
   import("./components/ProtectedRoute").then((m) => ({ default: m.ProtectedRoute })),
@@ -103,7 +102,6 @@ const App = () => {
                   <AnimatedRoutes />
                 </Suspense>
               </MotionConfig>
-              {!galleryHost && <MobileBottomNav />}
             </BrowserRouter>
           </TooltipProvider>
         </QueryClientProvider>

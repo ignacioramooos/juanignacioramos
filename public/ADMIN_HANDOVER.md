@@ -3,7 +3,7 @@
 ## Site Overview
 Juan Ignacio Ramos' personal portfolio website — a multi-page React application with backend powered by Lovable Cloud.
 
-**Live URL:** https://juanignacioramos.lovable.app  
+**Live URL:** https://juanignacioramos.com  
 **Admin Panel:** /admin (requires authentication)
 
 ---

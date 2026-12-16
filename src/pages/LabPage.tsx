@@ -54,7 +54,7 @@ const LabPage = () => {
       <div className="pt-16">
         <div className="bench">
           <header>
-            <h1>{es ? "Laboratorio" : "Lab"}</h1>
+            <h1>{es ? "Laboratorio de ingeniería: experimentos y prototipos" : "Engineering Lab: Experiments and Prototypes"}</h1>
             <div className="work-filters">
               {(es ? ["01 / Destilador DHS-C", "02 / Doble péndulo"] : ["01 / DHS-C Distiller", "02 / Double pendulum"]).map(
                 (name, i) => (

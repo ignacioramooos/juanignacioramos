@@ -31,8 +31,8 @@ const ServiceDetailPage = () => {
     "@type": "Service",
     name: service.title,
     description: service.description,
-    url: `https://juanignacioramos.lovable.app/services/${service.slug}`,
-    provider: { "@type": "Person", name: "Juan Ignacio Ramos", url: "https://juanignacioramos.lovable.app" },
+    url: `https://juanignacioramos.com/services/${service.slug}`,
+    provider: { "@type": "Person", name: "Juan Ignacio Ramos", url: "https://juanignacioramos.com" },
     areaServed: "Worldwide",
     ...(service.priceGuidance && { priceRange: service.priceGuidance }),
   };

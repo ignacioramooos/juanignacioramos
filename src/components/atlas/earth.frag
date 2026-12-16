@@ -18,7 +18,10 @@ void main() {
   if (r > 1.) {
     float edge = r-1.;
     float glow = .92 * exp(-edge * 142.) + .19 * exp(-edge * 31.);
-    gl_FragColor = vec4(mix(blue,vec3(.83,.94,1.),exp(-edge*250.)),glow*(.06+dawn));
+    // Premultiplied: iOS Safari composites this canvas as premultiplied whatever the
+    // context asks for, so straight colour with zero alpha shows as a solid blue square.
+    float a = clamp(glow*(.06+dawn),0.,1.);
+    gl_FragColor = vec4(mix(blue,vec3(.83,.94,1.),exp(-edge*250.))*a,a);
     return;
   }
   // Inverse orthographic projection. Textures are equirectangular, north at v=0.

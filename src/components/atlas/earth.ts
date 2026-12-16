@@ -38,7 +38,7 @@ export function project(place: (typeof places)[number], lon: number, lat: number
 export function createEarth(canvas: HTMLCanvasElement, redraw: () => void) {
   const gl = canvas.getContext("webgl", {
     alpha: true,
-    premultipliedAlpha: false,
+    premultipliedAlpha: true,
     antialias: false,
     depth: false,
   });

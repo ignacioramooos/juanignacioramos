@@ -99,19 +99,13 @@ test("flight playback, preset, controls, graphs and filter", async ({ page }) =>
 test("3D lab and double pendulum coexist with notebook", async ({ page }) => {
   await page.goto("/lab");
   await expect(page.getByText("Public test note")).toBeVisible();
-  await button(page, "Cutaway").click();
-  await expect(button(page, "Cutaway")).toHaveAttribute("aria-pressed", "true");
-  await button(page, "Cutaway").click();
-  await page.locator("#dhsc-explode").press("ArrowRight");
-  await page.locator(".dhsc-canvas").press("ArrowRight");
-  await page.locator(".layers .dhsc-layer-trigger").first().click();
-  await expect(page.locator(".layers p")).toContainText("Droplets");
+  await button(page, "Start fan").click();
+  await button(page, "Stop fan").click();
+  await page.locator(".assembly-slider input").press("Home");
+  await page.locator(".condenser").press("ArrowRight");
+  await page.locator(".layers button").nth(1).click();
+  await expect(page.locator(".layers p")).toContainText("dew point");
   await button(page, "Reset view").click();
-  await page.getByRole("tab", { name: "Water path (04)" }).click();
-  await expect(page.getByRole("status")).toContainText("Water path 01/04");
-  await button(page, "Restore assembly").click();
-  await button(page, "Simulate R2 states (05)").click();
-  await expect(page.getByText("05 · Active condensation")).toBeVisible();
   await page.locator(".work-filters button").last().click();
   await button(page, "Release").click();
   await button(page, "Pause").click();
@@ -121,23 +115,6 @@ test("3D lab and double pendulum coexist with notebook", async ({ page }) => {
   await page.locator(".transport input").press("End");
   await expect(page.locator(".flight-note")).toContainText("0.000 m");
   await button(page, "Reset").click();
-});
-
-test("DHS-C deep links, lightbox magnification, and dossier cross-links flow seamlessly", async ({ page }) => {
-  await page.goto("/projects");
-  await page.getByRole("link", { name: "R2 PCB inspector" }).click();
-  await expect(page).toHaveURL(/\/lab\?part=board#pcb$/);
-  await expect(page.getByRole("status")).toContainText("Control PCB");
-  await page.locator(".dhsc-plate-thumb").first().click();
-  const dialog = page.locator("dialog.dhsc-lightbox");
-  await expect(dialog).toBeVisible();
-  const stage = dialog.getByRole("button", { name: "Magnify photograph" });
-  await stage.click();
-  await expect(stage).toHaveAttribute("aria-pressed", "true");
-  await dialog.getByRole("button", { name: "Close" }).click();
-  await expect(dialog).toBeHidden();
-  await button(page, "Share view").click();
-  await expect(page.getByText("Link copied")).toBeVisible();
 });
 
 test("reduced motion and no WebGL", async ({ page }) => {

@@ -76,10 +76,19 @@ export const Projects = () => {
                     {es ? "Visitar proyecto" : "Visit project"} <ExternalLink />
                   </a>
                 )}
-                {project.experiment && (
-                  <Link to={project.experiment}>
-                    {es ? "Explorar el modelo" : "Explore the model"} <ExternalLink />
-                  </Link>
+                {(project.experiment || project.links?.length) && (
+                  <div className="flex flex-wrap gap-x-6 gap-y-2">
+                    {project.experiment && (
+                      <Link to={project.experiment}>
+                        {es ? "Explorar modelo 3D" : "Explore 3D model"} <ExternalLink />
+                      </Link>
+                    )}
+                    {project.links?.map((item) => (
+                      <Link key={item.to} to={item.to}>
+                        {(es && item.labelEs) || item.label} <ExternalLink />
+                      </Link>
+                    ))}
+                  </div>
                 )}
               </div>
             </article>

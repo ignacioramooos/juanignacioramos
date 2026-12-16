@@ -1,76 +1,30 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import {
-  ArrowCounterClockwise,
-  ArrowLeft,
-  ArrowLineDown,
-  ArrowRight,
-  ArrowUpRight,
-  ArrowsClockwise,
-  BatteryMedium,
-  BookOpen,
-  CaretLeft,
-  CaretRight,
-  CaretUp,
-  CornersIn,
-  CornersOut,
-  Cpu,
-  Cube,
-  Drop,
-  Eye,
-  EyeSlash,
-  Images,
-  Minus,
-  Mouse,
-  Package,
-  Path,
-  Pause,
-  Play,
-  Plus,
-  Question,
-  Rows,
-  Scan,
-  Stack,
-  Tag,
-  Triangle,
-  Waves,
-  X,
-} from "@phosphor-icons/react";
+import { useLocation } from "react-router-dom";
+import { CaretLeft, CaretRight, X } from "@phosphor-icons/react";
 import { useLanguage } from "@/i18n/LanguageContext";
-import { PARTS, PHOTOS, WATER_STEPS, type PartId } from "./metadata";
-import { DhscEngineering } from "./DhscEngineering";
+import { PHOTOS, WATER_STEPS, type PartId } from "./metadata";
+import { DhscWorkbench } from "./DhscWorkbench";
+import { DhscEnergyLab } from "./DhscEnergyLab";
+import { DhscPcbInspector } from "./DhscPcbInspector";
 import { DhscWorkshop } from "./DhscWorkshop";
+import { DhscManual } from "./DhscManual";
 import "./dhsc.css";
 
 type ViewerApi = Awaited<ReturnType<typeof import("./engine/scene.js")["scene"]>>;
-type TabPage = "explorer" | "engineering" | "workshop";
 
-function PartIcon({ id }: { id: PartId }) {
-  switch (id) {
-    case "condenser":
-      return <Triangle size={17} />;
-    case "cooling":
-      return <Path size={17} />;
-    case "basin":
-      return <Waves size={17} />;
-    case "chambers":
-      return <Rows size={17} />;
-    case "power":
-      return <BatteryMedium size={17} />;
-    case "board":
-      return <Cpu size={17} />;
-    case "body":
-      return <Package size={17} />;
-  }
+function scrollToId(id: string) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 export function DhscExplorer() {
   const es = useLanguage().lang === "es";
-  const shellRef = useRef<HTMLDivElement>(null);
+  const location = useLocation();
   const viewHostRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
   const viewerRef = useRef<ViewerApi | null>(null);
   const animRef = useRef<number>(0);
 
-  const [page, setPage] = useState<TabPage>("explorer");
   const [section, setSection] = useState<string>("overview");
   const [loading, setLoading] = useState(true);
   const [webglError, setWebglError] = useState(false);
@@ -78,9 +32,6 @@ export function DhscExplorer() {
   const [focus, setFocus] = useState<PartId | null>(null);
   const [waterStep, setWaterStep] = useState<number | null>(null);
   const [hiddenParts, setHiddenParts] = useState<Set<PartId>>(new Set());
-  const [partsOpen, setPartsOpen] = useState(() =>
-    typeof window !== "undefined" ? !window.matchMedia("(max-width: 760px)").matches : true,
-  );
   const [explodePct, setExplodePct] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [spinning, setSpinning] = useState(false);
@@ -130,10 +81,6 @@ export function DhscExplorer() {
         if (wasUnfocused && id === "condenser" && explodeRef.current === 0) {
           applyExplode(52);
         }
-      } else {
-        setPartsOpen(
-          typeof window !== "undefined" ? !window.matchMedia("(max-width: 760px)").matches : true,
-        );
       }
     },
     [applyExplode, stopAnim],
@@ -186,6 +133,16 @@ export function DhscExplorer() {
         }
         viewerRef.current = api;
         setLoading(false);
+
+        const params = new URLSearchParams(window.location.search);
+        const focusParam = params.get("focus") as PartId | null;
+        if (focusParam) {
+          selectPart(focusParam);
+        }
+        const hashId = window.location.hash.replace(/^#/, "");
+        if (hashId) {
+          requestAnimationFrame(() => scrollToId(hashId));
+        }
       } catch {
         if (alive) {
           setWebglError(true);
@@ -204,19 +161,35 @@ export function DhscExplorer() {
     };
   }, [selectPart, stopAnim]);
 
-  // Pause WebGL render loop when viewing Engineering or Build log
+  // Scroll to hash targets when navigating to /lab#...
   useEffect(() => {
-    viewerRef.current?.pause(page !== "explorer");
-    if (page !== "explorer") stopAnim();
-  }, [page, stopAnim]);
+    const hashId = location.hash.replace(/^#/, "");
+    if (hashId) {
+      requestAnimationFrame(() => scrollToId(hashId));
+    }
+  }, [location.hash]);
 
-  // Keyboard shortcuts (Escape, lightbox arrows)
+  // Pause WebGL rendering when canvas is scrolled off-screen
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        viewerRef.current?.pause(!entry.isIntersecting);
+      },
+      { threshold: 0.05 },
+    );
+    observer.observe(stage);
+    return () => observer.disconnect();
+  }, []);
+
+  // Keyboard shortcuts
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         if (helpOpen) setHelpOpen(false);
         else if (photoIndex !== null) setPhotoIndex(null);
-        else if (page === "explorer" && (focusRef.current || waterStep !== null)) {
+        else if (focusRef.current || waterStep !== null) {
           selectPart(null);
         }
       } else if (photoIndex !== null && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
@@ -229,11 +202,11 @@ export function DhscExplorer() {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [helpOpen, photoIndex, page, waterStep, selectPart]);
+  }, [helpOpen, photoIndex, waterStep, selectPart]);
 
-  // Fullscreen state sync
+  // Fullscreen sync
   useEffect(() => {
-    const onFs = () => setFullscreen(document.fullscreenElement === shellRef.current);
+    const onFs = () => setFullscreen(document.fullscreenElement === stageRef.current);
     document.addEventListener("fullscreenchange", onFs);
     return () => document.removeEventListener("fullscreenchange", onFs);
   }, []);
@@ -270,7 +243,7 @@ export function DhscExplorer() {
     if (next.has(id)) {
       next.delete(id);
       viewer.hidden.delete(id);
-    } else if (next.size < PARTS.length - 1) {
+    } else if (next.size < 6) {
       next.add(id);
       viewer.hidden.add(id);
     }
@@ -290,478 +263,233 @@ export function DhscExplorer() {
   };
 
   const toggleFullscreen = () => {
-    if (!shellRef.current) return;
-    if (document.fullscreenElement === shellRef.current) {
+    if (!stageRef.current) return;
+    if (document.fullscreenElement === stageRef.current) {
       void document.exitFullscreen();
     } else {
-      void shellRef.current.requestFullscreen?.();
+      void stageRef.current.requestFullscreen?.();
     }
   };
 
-  const activePart = focus ? PARTS.find((p) => p.id === focus) : null;
-  const hideDock = !!focus && !["body", "condenser", "cooling"].includes(focus);
-  const activeStep = waterStep !== null ? WATER_STEPS[waterStep] : null;
+  const focusPartIn3D = (partId: PartId | null) => {
+    scrollToId("dhsc-workbench");
+    selectPart(partId);
+  };
+
+  const jumpToNotes = (sectionId: string) => {
+    if (sectionId === "controller") {
+      scrollToId("dhsc-pcb");
+      return;
+    }
+    if (sectionId === "energy") {
+      scrollToId("dhsc-energy");
+      return;
+    }
+    setSection(sectionId);
+    scrollToId("dhsc-manual");
+  };
+
   const activePhoto = photoIndex !== null ? PHOTOS[photoIndex] : null;
 
   return (
-    <>
-      <div className="dhsc-shell" ref={shellRef}>
-        <div className="dhsc-topbar">
-          <div className="dhsc-brand">
-            <span className="dhsc-dot" aria-hidden="true" />
-            <span>DHS-C</span>
-            <small className="hidden sm:inline">R2 MODEL · UDELAR</small>
-          </div>
-          <nav aria-label="DHS-C sections">
-            <button
-              type="button"
-              aria-current={page === "explorer" ? "page" : undefined}
-              onClick={() => setPage("explorer")}
-            >
-              <Cube size={17} />
-              <span>{es ? "Explorador 3D" : "3D explorer"}</span>
-            </button>
-            <button
-              type="button"
-              aria-current={page === "engineering" ? "page" : undefined}
-              onClick={() => setPage("engineering")}
-            >
-              <BookOpen size={17} />
-              <span>{es ? "Ingeniería" : "Engineering"}</span>
-            </button>
-            <button
-              type="button"
-              aria-current={page === "workshop" ? "page" : undefined}
-              onClick={() => setPage("workshop")}
-            >
-              <Images size={17} />
-              <span>{es ? "Bitácora" : "Build log"}</span>
-            </button>
-          </nav>
-          <div className="dhsc-actions">
-            <button
-              type="button"
-              title={es ? "Controles del visor" : "Viewer controls"}
-              aria-label={es ? "Controles del visor" : "Viewer controls"}
-              onClick={() => setHelpOpen(true)}
-            >
-              <Question size={19} />
-            </button>
-            <span className="dhsc-sep" aria-hidden="true" />
-            <button
-              type="button"
-              title={fullscreen ? (es ? "Salir de pantalla completa" : "Exit full screen") : (es ? "Pantalla completa" : "Full screen")}
-              aria-label={fullscreen ? "Exit full screen" : "Full screen"}
-              onClick={toggleFullscreen}
-            >
-              {fullscreen ? <CornersIn size={19} /> : <CornersOut size={19} />}
-            </button>
-          </div>
-        </div>
+    <div className="dhsc-flow">
+      {/* Subtle section index bar */}
+      <nav className="dhsc-jump-bar" aria-label={es ? "Secciones de DHS-C" : "DHS-C sections"}>
+        <button type="button" onClick={() => scrollToId("dhsc-workbench")}>
+          <span>01</span> {es ? "Modelo 3D" : "3D assembly"}
+        </button>
+        <button type="button" onClick={() => scrollToId("dhsc-energy")}>
+          <span>02</span> {es ? "Ciclo y calorimetría" : "Duty cycle & calorimetry"}
+        </button>
+        <button type="button" onClick={() => scrollToId("dhsc-pcb")}>
+          <span>03</span> {es ? "Controlador PCB R2" : "R2 controller PCB"}
+        </button>
+        <button type="button" onClick={() => scrollToId("dhsc-workshop")}>
+          <span>04</span> {es ? "Bitácora" : "Build log"}
+        </button>
+        <button type="button" onClick={() => scrollToId("dhsc-manual")}>
+          <span>05</span> {es ? "Manual técnico" : "Engineering guide"}
+        </button>
+      </nav>
 
-        {/* 3D Explorer View (kept mounted so WebGL context & camera persist across sub-tab switches) */}
-        <section className="dhsc-explorer" hidden={page !== "explorer"}>
-          <div className="dhsc-view" ref={viewHostRef}>
-            {loading && (
-              <div className="dhsc-loading">
-                {es ? "Cargando modelo 3D…" : "Loading 3D model…"}
-              </div>
-            )}
-            {webglError && (
-              <div className="dhsc-loading">
-                {es
-                  ? "WebGL 2 no disponible en este navegador. Podés explorar la guía de Ingeniería y la Bitácora."
-                  : "WebGL 2 is required for the 3D model. You can still browse Engineering and Build log."}
-              </div>
-            )}
-          </div>
+      {/* Act 1: 3D Workbench */}
+      <DhscWorkbench
+        viewHostRef={viewHostRef}
+        stageRef={stageRef}
+        loading={loading}
+        webglError={webglError}
+        focus={focus}
+        waterStep={waterStep}
+        hiddenParts={hiddenParts}
+        explodePct={explodePct}
+        playing={playing}
+        spinning={spinning}
+        labelsOn={labelsOn}
+        fullscreen={fullscreen}
+        onSelectPart={selectPart}
+        onToggleHidden={toggleHidden}
+        onSelectWaterStep={explainWater}
+        onExplodeChange={(val) => {
+          stopAnim();
+          applyExplode(val);
+        }}
+        onTogglePlay={togglePlay}
+        onRestore={restoreAssembly}
+        onResetCamera={() => viewerRef.current?.home()}
+        onTopView={() => viewerRef.current?.home([0, 1, 0.00001])}
+        onZoom={(f) => viewerRef.current?.zoom(f)}
+        onToggleSpin={() => {
+          const next = !spinning;
+          setSpinning(next);
+          viewerRef.current?.spin(next);
+        }}
+        onToggleLabels={() => {
+          const next = !labelsOn;
+          setLabelsOn(next);
+          viewerRef.current?.labels(next);
+        }}
+        onToggleFullscreen={toggleFullscreen}
+        onOpenHelp={() => setHelpOpen(true)}
+        onJumpToNotes={jumpToNotes}
+        onJumpToPhotos={() => scrollToId("dhsc-workshop")}
+      />
 
-          <aside className="dhsc-side">
-            <div className="dhsc-project">
-              <small>
-                <i aria-hidden="true" /> TALLERINE 2026 · R2 MODEL
-              </small>
-              <h2>{es ? "Destilador solar híbrido" : "Hybrid solar distiller"}</h2>
-              <p>Grupo Homo Rodantes · UdelaR</p>
-            </div>
-
-            {!activePart && !activeStep && (
-              <section className="dhsc-panel dhsc-parts">
-                <button
-                  type="button"
-                  className="dhsc-fold"
-                  aria-expanded={partsOpen}
-                  onClick={() => setPartsOpen((o) => !o)}
-                >
-                  <Stack size={17} />
-                  <span>{es ? "Componentes" : "Components"}</span>
-                  <CaretUp size={15} className="dhsc-caret" />
-                </button>
-                {partsOpen && (
-                  <div className="dhsc-list">
-                    {PARTS.map((p) => {
-                      const isHidden = hiddenParts.has(p.id);
-                      const label = es ? p.nameEs : p.name;
-                      return (
-                        <div key={p.id} className={`dhsc-row ${isHidden ? "muted" : ""}`}>
-                          <button
-                            type="button"
-                            title={`${es ? "Aislar" : "Isolate"} ${label}`}
-                            onClick={() => selectPart(p.id)}
-                          >
-                            <PartIcon id={p.id} />
-                            <span>{label}</span>
-                          </button>
-                          <button
-                            type="button"
-                            aria-label={(isHidden ? (es ? "Mostrar " : "Show ") : (es ? "Ocultar " : "Hide ")) + label}
-                            title={isHidden ? (es ? "Mostrar" : "Show") : (es ? "Ocultar" : "Hide")}
-                            onClick={() => toggleHidden(p.id)}
-                          >
-                            {isHidden ? <EyeSlash size={16} /> : <Eye size={16} />}
-                          </button>
-                        </div>
-                      );
-                    })}
-                  </div>
-                )}
-              </section>
-            )}
-
-            {activePart && (
-              <section className="dhsc-panel dhsc-detail">
-                <button type="button" className="dhsc-back" onClick={() => selectPart(null)}>
-                  <ArrowLeft size={15} />
-                  {es ? "Ensamble completo" : "Full assembly"}
-                </button>
-                <h3>{es ? activePart.nameEs : activePart.name}</h3>
-                <p>{es ? activePart.descriptionEs : activePart.description}</p>
-                <button
-                  type="button"
-                  className="dhsc-notes-link"
-                  onClick={() => {
-                    setSection(activePart.section);
-                    setPage("engineering");
-                  }}
-                >
-                  {es ? "Notas de ingeniería" : "Engineering notes"} <ArrowRight size={15} />
-                </button>
-              </section>
-            )}
-
-            {activeStep && waterStep !== null && (
-              <section className="dhsc-panel dhsc-detail dhsc-guide-step">
-                <button type="button" className="dhsc-back" onClick={() => selectPart(null)}>
-                  <ArrowLeft size={15} />
-                  {es ? "Ensamble completo" : "Full assembly"}
-                </button>
-                <h3>{es ? activeStep.titleEs : activeStep.title}</h3>
-                <p>{es ? activeStep.descriptionEs : activeStep.description}</p>
-                <div className="dhsc-step-footer">
-                  <small style={{ color: activeStep.color }}>0{waterStep + 1} / 04</small>
-                  <button
-                    type="button"
-                    disabled={waterStep === 0}
-                    title={es ? "Paso anterior" : "Previous step"}
-                    aria-label="Previous step"
-                    onClick={() => explainWater(waterStep - 1)}
-                  >
-                    <CaretLeft size={16} />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      waterStep === WATER_STEPS.length - 1
-                        ? selectPart(null)
-                        : explainWater(waterStep + 1)
-                    }
-                  >
-                    {waterStep === WATER_STEPS.length - 1
-                      ? es
-                        ? "Finalizar"
-                        : "Finish"
-                      : es
-                        ? "Siguiente"
-                        : "Next"}
-                    <CaretRight size={16} />
-                  </button>
-                </div>
-              </section>
-            )}
-          </aside>
-
-          <button
-            type="button"
-            className="dhsc-panel dhsc-water-btn"
-            aria-pressed={waterStep !== null}
-            onClick={() => (waterStep === null ? explainWater(0) : selectPart(null))}
-          >
-            <Drop size={17} />
-            <span>{es ? "Ruta del agua" : "Water path"}</span>
-          </button>
-
-          <div className="dhsc-tools">
-            <div className="dhsc-panel">
-              <button
-                type="button"
-                title={es ? "Restablecer cámara" : "Reset camera"}
-                aria-label="Reset camera"
-                onClick={() => viewerRef.current?.home()}
-              >
-                <Scan size={18} />
-              </button>
-              <button
-                type="button"
-                title={es ? "Acercar" : "Zoom in"}
-                aria-label="Zoom in"
-                onClick={() => viewerRef.current?.zoom(1.23)}
-              >
-                <Plus size={18} />
-              </button>
-              <button
-                type="button"
-                title={es ? "Alejar" : "Zoom out"}
-                aria-label="Zoom out"
-                onClick={() => viewerRef.current?.zoom(1 / 1.23)}
-              >
-                <Minus size={18} />
-              </button>
-            </div>
-            <div className="dhsc-panel">
-              <button
-                type="button"
-                aria-pressed={spinning}
-                title={es ? "Girar" : "Turntable"}
-                aria-label="Turntable"
-                onClick={() => {
-                  const next = !spinning;
-                  setSpinning(next);
-                  viewerRef.current?.spin(next);
-                }}
-              >
-                <ArrowsClockwise size={18} />
-              </button>
-              <button
-                type="button"
-                aria-pressed={labelsOn}
-                title={es ? "Etiquetas" : "Part labels"}
-                aria-label="Part labels"
-                onClick={() => {
-                  const next = !labelsOn;
-                  setLabelsOn(next);
-                  viewerRef.current?.labels(next);
-                }}
-              >
-                <Tag size={18} />
-              </button>
-              <button
-                type="button"
-                title={es ? "Vista superior" : "Top view"}
-                aria-label="Top view"
-                onClick={() => viewerRef.current?.home([0, 1, 0.00001])}
-              >
-                <ArrowLineDown size={18} />
-              </button>
-            </div>
-          </div>
-
-          <div className={`dhsc-bottom ${hideDock || waterStep !== null ? "inactive" : ""}`}>
-            <div className="dhsc-dock dhsc-panel">
-              <button
-                type="button"
-                className="dhsc-play"
-                title={playing ? "Pause separation" : "Play separation"}
-                aria-label={playing ? "Pause separation" : "Play separation"}
-                onClick={togglePlay}
-              >
-                {playing ? <Pause size={15} weight="fill" /> : <Play size={15} weight="fill" />}
-              </button>
-              <label htmlFor="dhsc-explode">{es ? "Vista explotada" : "Exploded view"}</label>
-              <input
-                id="dhsc-explode"
-                type="range"
-                min={0}
-                max={100}
-                step={1}
-                value={explodePct}
-                style={{ "--t": `${explodePct}%` } as React.CSSProperties}
-                aria-label="Assembly separation"
-                onChange={(e) => {
-                  stopAnim();
-                  applyExplode(Number(e.target.value));
-                }}
-              />
-              <output htmlFor="dhsc-explode">{explodePct}%</output>
-              <button
-                type="button"
-                className="dhsc-undo"
-                title={es ? "Restaurar ensamble" : "Restore assembly"}
-                aria-label="Restore assembly"
-                onClick={restoreAssembly}
-              >
-                <ArrowCounterClockwise size={18} />
-              </button>
-            </div>
-            <div className="dhsc-hint">
-              <Mouse size={14} />
-              <span>
-                {es
-                  ? "Arrastrá para rotar · Rueda para zoom · Doble clic para aislar"
-                  : "Drag to orbit · Scroll to zoom · Double-click to isolate"}
-              </span>
-            </div>
-          </div>
-
-          <button
-            type="button"
-            className="dhsc-panel dhsc-prototype"
-            onClick={() => setPage("workshop")}
-          >
-            <img src="/dhs-c/assets/assembled.jpg" alt="" />
-            <span>{es ? "Ver prototipo" : "View prototype"}</span>
-            <ArrowUpRight size={14} />
-          </button>
-        </section>
-
-        {/* Engineering Manual View */}
-        {page === "engineering" && (
-          <div className="dhsc-reading">
-            <DhscEngineering
-              section={section}
-              onSelectSection={(s) => setSection(s)}
-              onBackToExplorer={() => setPage("explorer")}
-              onOpenPhoto={(idx) => setPhotoIndex(idx)}
-            />
-          </div>
-        )}
-
-        {/* Build Log View */}
-        {page === "workshop" && (
-          <div className="dhsc-reading">
-            <DhscWorkshop
-              onOpenPhoto={(idx) => setPhotoIndex(idx)}
-              onOpenEngineering={(s) => {
-                setSection(s);
-                setPage("engineering");
-              }}
-            />
-          </div>
-        )}
-
-        {/* Controls Help Modal */}
-        {helpOpen && (
-          <div
-            className="dhsc-modal-backdrop"
-            role="dialog"
-            aria-modal="true"
-            aria-label="Viewer controls"
-            onClick={(e) => e.target === e.currentTarget && setHelpOpen(false)}
-          >
-            <div className="dhsc-modal dhsc-guide">
-              <button
-                type="button"
-                className="dhsc-modal-close"
-                aria-label="Close"
-                onClick={() => setHelpOpen(false)}
-              >
-                <X size={18} />
-              </button>
-              <section>
-                <small>DHS-C EXPLORER</small>
-                <h2>{es ? "Controles del visor" : "Viewer controls"}</h2>
-                <dl>
-                  <dt>{es ? "Rotar" : "Orbit"}</dt>
-                  <dd>{es ? "Arrastrar con botón izquierdo o un dedo" : "Left-drag or one finger"}</dd>
-                  <dt>{es ? "Desplazar" : "Pan"}</dt>
-                  <dd>{es ? "Botón derecho o dos dedos" : "Right-drag or two fingers"}</dd>
-                  <dt>{es ? "Zoom" : "Zoom"}</dt>
-                  <dd>{es ? "Rueda, pellizco o botones +" : "Scroll wheel, pinch or + / −"}</dd>
-                  <dt>{es ? "Aislar pieza" : "Isolate"}</dt>
-                  <dd>{es ? "Doble clic sobre una pieza o desde la lista" : "Double-click part or select in list"}</dd>
-                  <dt>{es ? "Vista explotada" : "Exploded view"}</dt>
-                  <dd>{es ? "Deslizador inferior o botón Play" : "Bottom slider or Play button"}</dd>
-                  <dt>Esc</dt>
-                  <dd>{es ? "Volver al ensamble completo" : "Return to full assembly"}</dd>
-                </dl>
-              </section>
-            </div>
-          </div>
-        )}
-
-        {/* Photo Lightbox Modal */}
-        {activePhoto && photoIndex !== null && (
-          <div
-            className="dhsc-modal-backdrop"
-            role="dialog"
-            aria-modal="true"
-            aria-label={activePhoto.title}
-            onClick={(e) => e.target === e.currentTarget && setPhotoIndex(null)}
-          >
-            <div className="dhsc-modal dhsc-photo">
-              <button
-                type="button"
-                className="dhsc-modal-close"
-                aria-label="Close"
-                onClick={() => setPhotoIndex(null)}
-              >
-                <X size={18} />
-              </button>
-              <button
-                type="button"
-                className="dhsc-modal-prev"
-                aria-label="Previous photo"
-                onClick={() => setPhotoIndex((photoIndex - 1 + PHOTOS.length) % PHOTOS.length)}
-              >
-                <CaretLeft size={18} />
-              </button>
-              <button
-                type="button"
-                className="dhsc-modal-next"
-                aria-label="Next photo"
-                onClick={() => setPhotoIndex((photoIndex + 1) % PHOTOS.length)}
-              >
-                <CaretRight size={18} />
-              </button>
-              <figure>
-                <img src={`/dhs-c/assets/${activePhoto.slug}.jpg`} alt={activePhoto.title} />
-                <figcaption>
-                  <small>
-                    {String(photoIndex + 1).padStart(2, "0")} /{" "}
-                    {String(PHOTOS.length).padStart(2, "0")}
-                  </small>
-                  <h2>{activePhoto.title}</h2>
-                  <p>{activePhoto.caption}</p>
-                </figcaption>
-              </figure>
-            </div>
-          </div>
-        )}
-      </div>
-
-      {/* Field test context from the 2020 antecedent */}
+      {/* Act 2: Empirical Field & Bench Strip */}
       <section className="field-note">
         <div>
-          <p className="instrument-label">{es ? "Ensayo de campo" : "Field test"} / Montevideo</p>
-          <h3>{es ? "El primer prototipo" : "The first prototype"}</h3>
+          <p className="instrument-label">{es ? "Ensayos de banco y campo" : "Bench & field observations"}</p>
+          <h3>{es ? "Del prototipo 2020 al DHS-C" : "From 2020 proof to DHS-C"}</h3>
           <p>
             {es
-              ? "Dos jornadas de noviembre de 2020, con temperaturas de 16 a 22 °C. Estos datos corresponden al destilador solar original, anterior al DHS-C."
-              : "Two days in November 2020, with air temperatures of 16–22 °C. These observations are from the original solar still, before the DHS-C."}
+              ? "Las cifras de destilación pertenecen al ensayo solar de noviembre de 2020 en Montevideo (16–22 °C); las mediciones eléctricas y térmicas corresponden al banco de 2026."
+              : "Distillation yield is from the November 2020 Montevideo field test (16–22 °C ambient); bench cooling and heating figures are from 2026 integration trials."}
           </p>
         </div>
         <div>
-          <strong>1.5 L</strong>
-          {es ? "Agua de mar" : "Seawater"}
-        </div>
-        <div>
-          <strong>27.8 °C</strong>
-          {es ? "Interior" : "Inside the still"}
-        </div>
-        <div>
           <strong>300–350 ml</strong>
-          {es ? "En unas seis horas de sol" : "In about six hours of sun"}
+          {es ? "Desde 1.5 L de agua de mar (~6 h sol, 2020)" : "From 1.5 L seawater (~6 h sun, 2020)"}
+        </div>
+        <div>
+          <strong>0 °C</strong>
+          {es ? "Cara fría Peltier en banco (2026)" : "Bench Peltier cold-face minimum (2026)"}
+        </div>
+        <div>
+          <strong>+3 °C</strong>
+          {es ? "15 → 18 °C en 10 min nocturnos" : "15 → 18 °C in 10 min night trial"}
         </div>
       </section>
-    </>
+
+      {/* Act 3: Duty Cycle & Calorimetry Simulator */}
+      <DhscEnergyLab />
+
+      {/* Act 4: R2 4-Layer PCB & Power Path Inspector */}
+      <DhscPcbInspector onFocusBoardIn3D={() => focusPartIn3D("board")} />
+
+      {/* Act 5: Chronological Build Log */}
+      <DhscWorkshop
+        onOpenPhoto={(idx) => setPhotoIndex(idx)}
+        onJumpToValidation={() => {
+          setSection("validation");
+          scrollToId("dhsc-manual");
+        }}
+      />
+
+      {/* Act 6: 12-Chapter Engineering Manual */}
+      <DhscManual
+        section={section}
+        onSelectSection={setSection}
+        onOpenPhoto={(idx) => setPhotoIndex(idx)}
+        onFocusPartIn3D={focusPartIn3D}
+        onJumpToEnergy={() => scrollToId("dhsc-energy")}
+        onJumpToPcb={() => scrollToId("dhsc-pcb")}
+      />
+
+      {/* Controls Help Modal */}
+      {helpOpen && (
+        <div
+          className="dhsc-modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Viewer controls"
+          onClick={(e) => e.target === e.currentTarget && setHelpOpen(false)}
+        >
+          <div className="dhsc-modal dhsc-guide">
+            <button
+              type="button"
+              className="dhsc-modal-close"
+              aria-label="Close"
+              onClick={() => setHelpOpen(false)}
+            >
+              <X size={18} />
+            </button>
+            <section>
+              <p className="instrument-label">DHS-C 3D</p>
+              <h2>{es ? "Controles del visor" : "Viewer controls"}</h2>
+              <dl>
+                <dt>{es ? "Rotar" : "Orbit"}</dt>
+                <dd>{es ? "Arrastrar con botón izquierdo o un dedo" : "Left-drag or one finger"}</dd>
+                <dt>{es ? "Desplazar" : "Pan"}</dt>
+                <dd>{es ? "Botón derecho o dos dedos" : "Right-drag or two fingers"}</dd>
+                <dt>{es ? "Zoom" : "Zoom"}</dt>
+                <dd>{es ? "Rueda, pellizco o botones + / −" : "Scroll wheel, pinch or + / −"}</dd>
+                <dt>{es ? "Aislar pieza" : "Isolate"}</dt>
+                <dd>{es ? "Doble clic sobre una pieza o desde la lista" : "Double-click part or select in list"}</dd>
+                <dt>Esc</dt>
+                <dd>{es ? "Volver al ensamble completo" : "Return to full assembly"}</dd>
+              </dl>
+            </section>
+          </div>
+        </div>
+      )}
+
+      {/* Photo Lightbox Modal */}
+      {activePhoto && photoIndex !== null && (
+        <div
+          className="dhsc-modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-label={activePhoto.title}
+          onClick={(e) => e.target === e.currentTarget && setPhotoIndex(null)}
+        >
+          <div className="dhsc-modal dhsc-photo">
+            <button
+              type="button"
+              className="dhsc-modal-close"
+              aria-label="Close"
+              onClick={() => setPhotoIndex(null)}
+            >
+              <X size={18} />
+            </button>
+            <button
+              type="button"
+              className="dhsc-modal-prev"
+              aria-label="Previous photo"
+              onClick={() => setPhotoIndex((photoIndex - 1 + PHOTOS.length) % PHOTOS.length)}
+            >
+              <CaretLeft size={18} />
+            </button>
+            <button
+              type="button"
+              className="dhsc-modal-next"
+              aria-label="Next photo"
+              onClick={() => setPhotoIndex((photoIndex + 1) % PHOTOS.length)}
+            >
+              <CaretRight size={18} />
+            </button>
+            <figure>
+              <img src={`/dhs-c/assets/${activePhoto.slug}.jpg`} alt={activePhoto.title} />
+              <figcaption>
+                <small>
+                  {String(photoIndex + 1).padStart(2, "0")} /{" "}
+                  {String(PHOTOS.length).padStart(2, "0")}
+                </small>
+                <h2>{activePhoto.title}</h2>
+                <p>{activePhoto.caption}</p>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      )}
+    </div>
   );
 }

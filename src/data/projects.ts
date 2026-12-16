@@ -46,6 +46,11 @@ export const projects: ProjectItem[] = [
   },
   {
     experiment: "/lab",
+    links: [
+      { label: "R2 PCB Inspector", labelEs: "Inspector PCB R2", to: "/lab#dhsc-pcb" },
+      { label: "Duty-Cycle Lab", labelEs: "Ciclo y calorimetría", to: "/lab#dhsc-energy" },
+      { label: "Build Log", labelEs: "Bitácora", to: "/lab#dhsc-workshop" },
+    ],
     title: "DHS-C — Hybrid Solar Distiller v2.0",
     titleEs: "DHS-C — Destilador solar híbrido v2.0",
     descriptionEs:
@@ -76,6 +81,7 @@ export interface ProjectItem {
   tags: string[];
   category: string;
   experiment?: string;
+  links?: { label: string; labelEs?: string; to: string }[];
   featured?: boolean;
   status?: string;
   url?: string;

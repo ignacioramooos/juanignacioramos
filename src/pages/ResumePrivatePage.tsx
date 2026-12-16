@@ -119,7 +119,7 @@ const ResumePrivatePage = () => {
       <SEOHead title="Private Access — Juan Ignacio Ramos" description="Password-protected area." />
       <Navbar />
       <main
-        className={`${tab === "documents" ? "max-w-6xl" : "max-w-3xl"} mx-auto px-6 pt-28 pb-28 transition-[color,background-color,border-color,opacity,transform]`}
+        className={`${tab === "documents" ? "max-w-6xl" : "max-w-3xl"} mx-auto px-6 pt-28 pb-16 transition-[color,background-color,border-color,opacity,transform]`}
       >
         <Link
           to="/resume"

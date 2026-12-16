@@ -17,7 +17,7 @@ const ResumePage = () => {
         keywords="Juan Ignacio Ramos resume, CV, aspiring aerospace engineer, Cor Ad Cor founder, event organizer, Advanced Space Academy Scholar, LFMUN Secretary General"
       />
       <Navbar />
-      <main className="max-w-3xl mx-auto px-6 pt-24 pb-28">
+      <main className="max-w-3xl mx-auto px-6 pt-24 pb-16">
         {/* Access button */}
         <div className="mb-10 flex justify-center">
           <Link

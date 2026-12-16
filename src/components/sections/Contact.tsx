@@ -151,7 +151,7 @@ export const Contact = () => {
           </form>
 
           <div className="mt-7 pt-6 border-t border-foreground/15 space-y-3">
-            <a href="mailto:ignacioramosgu@gmail.com" className="flex items-center gap-3 text-sm text-muted-foreground hover:text-foreground transition-colors"><Mail size={15} /> ignacioramosgu@gmail.com</a>
+            <a href="mailto:ignacio@juanignacioramos.com" className="flex items-center gap-3 text-sm text-muted-foreground hover:text-foreground transition-colors"><Mail size={15} /> ignacio@juanignacioramos.com</a>
             <a href="tel:+59892667755" className="flex items-center gap-3 text-sm text-muted-foreground hover:text-foreground transition-colors"><Phone size={15} /> +598 92 667 755</a>
             <a href="https://www.linkedin.com/in/juanignacioramos1/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-sm text-muted-foreground hover:text-foreground transition-colors"><Linkedin size={15} /> LinkedIn</a>
             <a href="https://instagram.com/ignacio.ramooos" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-sm text-muted-foreground hover:text-foreground transition-colors"><Instagram size={15} /> @ignacio.ramooos</a>

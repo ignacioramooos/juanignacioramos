@@ -16,6 +16,7 @@ export const Projects = () => {
       const { data, error } = await supabase
         .from("projects")
         .select("title,description,tags,category,status,image_url,featured")
+        .eq("published", true)
         .order("display_order", { ascending: true });
       if (error) throw error;
       return data.map((p) => ({ ...p, tags: p.tags || [], category: p.category || "other" })) as ProjectItem[];

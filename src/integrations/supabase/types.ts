@@ -25,6 +25,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           content?: string
           cover_image_url?: string | null
@@ -59,6 +60,7 @@ export type Database = {
           notes: string | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           cost_of_attendance?: number | null
           created_at?: string
@@ -91,6 +93,7 @@ export type Database = {
           message: string
           name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -122,6 +125,7 @@ export type Database = {
           title: string | null
           width: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -163,6 +167,7 @@ export type Database = {
           status: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string
@@ -196,6 +201,7 @@ export type Database = {
           tags: string[]
           title: string
         }
+        ComputedFields: never
         Insert: {
           content?: string
           created_at?: string
@@ -224,6 +230,7 @@ export type Database = {
           email: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -245,10 +252,12 @@ export type Database = {
           featured: boolean | null
           id: string
           image_url: string | null
+          published: boolean
           status: string | null
           tags: string[] | null
           title: string
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
           created_at?: string | null
@@ -257,6 +266,7 @@ export type Database = {
           featured?: boolean | null
           id?: string
           image_url?: string | null
+          published?: boolean
           status?: string | null
           tags?: string[] | null
           title: string
@@ -269,6 +279,7 @@ export type Database = {
           featured?: boolean | null
           id?: string
           image_url?: string | null
+          published?: boolean
           status?: string | null
           tags?: string[] | null
           title?: string
@@ -289,6 +300,7 @@ export type Database = {
           service: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           budget_range?: string | null
           created_at?: string
@@ -323,6 +335,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]

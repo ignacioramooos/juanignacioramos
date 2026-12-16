@@ -17,6 +17,7 @@ interface Project {
   status: string | null;
   image_url: string | null;
   featured: boolean;
+  published: boolean;
   display_order: number;
   created_at: string;
 }
@@ -43,9 +44,9 @@ export const ProjectsAdmin = () => {
   const addProject = async () => {
     const { error } = await supabase
       .from("projects")
-      .insert({ title: "New Project", description: "", display_order: projects.length });
+      .insert({ title: "New Project", description: "", display_order: projects.length, published: false });
     if (error) { toast.error(error.message); return; }
-    toast.success("Project created");
+    toast.success("Draft created. Turn on Published to show it.");
     fetchProjects();
   };
 
@@ -130,6 +131,15 @@ export const ProjectsAdmin = () => {
           </div>
 
           <div className="flex items-center gap-4 flex-wrap">
+            <div className="flex items-center gap-2">
+              <Switch
+                checked={p.published}
+                onCheckedChange={(v) => updateProject(p.id, { published: v })}
+                aria-label={`Published: ${p.title}`}
+              />
+              <span className="text-xs text-muted-foreground">{p.published ? "Published" : "Draft (hidden)"}</span>
+            </div>
+
             <div className="flex items-center gap-2">
               <Switch
                 checked={p.featured}

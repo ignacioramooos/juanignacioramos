@@ -15,6 +15,13 @@
       "when": 1797458021847,
       "tag": "0001_projects_private_drafts",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797725360203,
+      "tag": "0002_restrict_colleges_and_file_listing",
+      "breakpoints": true
     }
   ]
 }

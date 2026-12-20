@@ -40,7 +40,7 @@ const IdeasPage = () => {
     <main className="min-h-screen bg-background text-foreground">
       <SEOHead
         title="Ideas — Juan Ignacio Ramos"
-        description="Exploring concepts in sustainability, aerospace, prediction markets, and water technology."
+        description="Exploring concepts across aerospace vehicles, hybrid solar-thermoelectric desalination, MCP learning infrastructure, civic tech, and operational automation."
       />
       <Navbar />
       <div className="pt-32 pb-24 px-5 sm:px-[5vw]">
@@ -55,8 +55,8 @@ const IdeasPage = () => {
             </h1>
             <p className="text-lg text-muted-foreground max-w-2xl leading-relaxed mb-20">
               {lang === "es"
-                ? "Un índice vivo de conceptos que estoy explorando — desde tecnología sostenible hasta ambiciones aeroespaciales."
-                : "A living index of concepts I'm exploring — from sustainability tech to aerospace ambitions. Some are early sparks, others are actively being researched."}
+                ? "Un índice vivo de conceptos e investigaciones en curso — desde propulsión y trayectoria aeroespacial en Sudamérica hasta desalinización híbrida, herramientas MCP educativas y sistemas cívicos."
+                : "A living index of concepts and active investigations — from aerospace propulsion and South American launch pathways to hybrid desalination, educational MCP tooling, and civic systems."}
             </p>
           </motion.div>
 

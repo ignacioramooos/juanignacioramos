@@ -3,6 +3,7 @@ import { Navbar } from "@/components/Navbar";
 import { motion, useReducedMotion } from "framer-motion";
 import { useSearchParams } from "react-router-dom";
 import { Pendulum } from "@/components/lab/Pendulum";
+import { MonteCarloLab } from "@/components/lab/MonteCarloLab";
 import "@/components/flight/flight.css";
 import "@/components/lab/lab.css";
 import { SEOHead } from "@/components/SEOHead";
@@ -27,7 +28,8 @@ interface LabEntry {
 const LabPage = () => {
   const { lang } = useLanguage();
   const [params, setParams] = useSearchParams();
-  const tab = params.get("experiment") === "pendulum" ? 1 : 0;
+  const exp = params.get("experiment");
+  const tab = exp === "pendulum" ? 1 : exp === "montecarlo" ? 2 : 0;
   const es = lang === "es";
   const reduceMotion = useReducedMotion();
 
@@ -56,17 +58,20 @@ const LabPage = () => {
           <header>
             <h1>{es ? "Laboratorio de ingeniería: experimentos y prototipos" : "Engineering Lab: Experiments and Prototypes"}</h1>
             <div className="work-filters">
-              {(es ? ["01 / Destilador DHS-C", "02 / Doble péndulo"] : ["01 / DHS-C Distiller", "02 / Double pendulum"]).map(
-                (name, i) => (
-                  <button
-                    key={i}
-                    aria-pressed={tab === i}
-                    onClick={() => setParams(i ? { experiment: "pendulum" } : {})}
-                  >
-                    {name}
-                  </button>
-                ),
-              )}
+              {(es
+                ? ["01 / Destilador DHS-C", "02 / Doble péndulo", "03 / Monte Carlo"]
+                : ["01 / DHS-C Distiller", "02 / Double pendulum", "03 / Monte Carlo"]
+              ).map((name, i) => (
+                <button
+                  key={i}
+                  aria-pressed={tab === i}
+                  onClick={() =>
+                    setParams(i === 1 ? { experiment: "pendulum" } : i === 2 ? { experiment: "montecarlo" } : {})
+                  }
+                >
+                  {name}
+                </button>
+              ))}
             </div>
           </header>
           {tab === 0 ? (
@@ -79,8 +84,10 @@ const LabPage = () => {
             >
               <DhscExplorer />
             </Suspense>
-          ) : (
+          ) : tab === 1 ? (
             <Pendulum />
+          ) : (
+            <MonteCarloLab />
           )}
           <div className="pt-24 max-w-4xl mx-auto">
             <h2>{es ? "Cuaderno" : "Notebook"}</h2>

@@ -1,13 +1,18 @@
-// Resume content, transcribed from the owner's official CV (Harvard-style CV adaptation).
+// Resume content, adapted in Harvard-style CV format and updated through December 2026.
 // INTENTIONAL: AutoCAD is omitted from the technical skills list per owner preference.
 // INTENTIONAL: no forward-looking "study in the USA" language — Space Academy is past experience only.
 
 export interface ResumeEntry {
   title: string;
+  titleEs?: string;
   org?: string;
+  orgEs?: string;
   location?: string;
+  locationEs?: string;
   date?: string;
+  dateEs?: string;
   bullets: string[];
+  bulletsEs?: string[];
 }
 
 export interface ResumeSection {
@@ -19,7 +24,8 @@ export interface ResumeSection {
 
 export const resumeHeader = {
   name: "Juan Ignacio Ramos",
-  location: "Montevideo, Uruguay",
+  location: "Cannes, France · Montevideo, Uruguay",
+  locationEs: "Cannes, Francia · Montevideo, Uruguay",
   email: "ignacio@juanignacioramos.com",
   site: "juanignacioramos.com",
   linkedin: "https://www.linkedin.com/in/juanignacioramos1/",
@@ -27,7 +33,10 @@ export const resumeHeader = {
 };
 
 export const resumeProfile =
-  "Aspiring aerospace engineer with a public portfolio across aerospace simulation, software products, social-impact engineering, financial education, event operations, and international leadership. Advanced Space Academy Scholar, French Baccalauréat Mention Très Bien graduate, Co-Secretary General of LFMUN 2025, founder of Cor Ad Cor, and builder of technical projects linking engineering rigor with practical service.";
+  "Aspiring aerospace engineer from Montevideo, Uruguay, currently studying in the MPSI preparatory program at Institut Stanislas Cannes in France. Advanced Space Academy Scholar, French Baccalauréat Mention Très Bien graduate (16/20), LFMUN Co-Secretary General, founder of Cor Ad Cor, and co-founder of Foro Ágora. Combines mathematical rigor, hands-on prototyping, large-scale student event leadership ($35,000+ USD managed), and fluent AI-assisted software development and research.";
+
+export const resumeProfileEs =
+  "Aspirante a ingeniero aeroespacial de Montevideo, Uruguay, cursando actualmente la clase preparatoria MPSI en el Institut Stanislas Cannes, Francia. Becario del Advanced Space Academy, graduado del Baccalauréat Français Mention Très Bien (16/20), Co-Secretario General de LFMUN, fundador de Cor Ad Cor y cofundador de Foro Ágora. Combina base matemática, prototipado práctico, liderazgo de eventos estudiantiles (+$35.000 USD gestionados) y fluidez en el uso de inteligencia artificial para programar e investigar.";
 
 export const resumeSections: ResumeSection[] = [
   {
@@ -36,33 +45,75 @@ export const resumeSections: ResumeSection[] = [
     headingEs: "Educación",
     entries: [
       {
-        title: "Quantitative Engineering Foundation",
-        org: "Universidad de la República (UdelaR), Facultad de Ingeniería",
-        location: "Montevideo, Uruguay",
-        date: "Feb. 2026 – Present",
+        title: "CPGE MPSI — Mathématiques, Physique, Sciences de l'Ingénieur",
+        titleEs: "CPGE MPSI — Matemática, Física y Ciencias de la Ingeniería",
+        org: "Institut Stanislas Cannes",
+        orgEs: "Institut Stanislas Cannes",
+        location: "Cannes, France",
+        locationEs: "Cannes, Francia",
+        date: "Sept. 2026 – Present",
+        dateEs: "Sept. 2026 – Presente",
         bullets: [
-          "Building a rigorous quantitative foundation for aerospace applications through mathematics, physics, and systems-oriented technical work.",
-          "Academic direction centers on aerospace engineering, numerical modeling, and long-term contribution to an aerospace industry in Uruguay.",
+          "Intensive two-year French preparatory program for the Grandes Écoles engineering entrance examinations (concours), targeting aerospace engineering.",
+          "Coursework in higher mathematics, physics-chemistry, engineering sciences, and computer science.",
+        ],
+        bulletsEs: [
+          "Programa preparatorio intensivo de dos años para los concursos de ingreso a las Grandes Écoles de ingeniería en Francia, orientado a ingeniería aeroespacial.",
+          "Formación en matemática superior, física-química, ciencias de la ingeniería e informática.",
         ],
       },
       {
-        title: "Baccalauréat Français — Mention Très Bien",
-        org: "Lycée Français Jules Supervielle",
+        title: "Engineering Coursework",
+        titleEs: "Primer Semestre de Ingeniería",
+        org: "Universidad de la República (UdelaR), Facultad de Ingeniería (FING)",
+        orgEs: "Universidad de la República (UdelaR), Facultad de Ingeniería (FING)",
         location: "Montevideo, Uruguay",
-        date: "Graduated Dec. 2025",
+        locationEs: "Montevideo, Uruguay",
+        date: "Feb. – July 2026",
+        dateEs: "Feb. – Julio 2026",
         bullets: [
-          "Earned highest honors distinction, corresponding to the top 10–15% of the national cohort.",
-          "Completed European Section, Mathématiques Expertes (advanced mathematics), Portuguese elective, and a 34–40 hour weekly instructional load with approximately 40% at AP/A-Level standards.",
+          "Completed university coursework in Calculus, Linear Algebra, and Physics prior to moving to France.",
+          "Co-built the second-generation hybrid solar-thermoelectric water distiller (DHS-C) as a team workshop project.",
+        ],
+        bulletsEs: [
+          "Cursé Cálculo, Álgebra Lineal y Física antes de mudarme a Francia.",
+          "Construimos en equipo la segunda generación del destilador de agua híbrido solar-termoeléctrico (DHS-C).",
+        ],
+      },
+      {
+        title: "Baccalauréat Français — Mention Très Bien (16/20)",
+        titleEs: "Baccalauréat Français — Mention Très Bien (16/20)",
+        org: "Lycée Français Jules Supervielle",
+        orgEs: "Lycée Français Jules Supervielle",
+        location: "Montevideo, Uruguay",
+        locationEs: "Montevideo, Uruguay",
+        date: "Graduated Dec. 2025",
+        dateEs: "Graduado Dic. 2025",
+        bullets: [
+          "Earned Highest Honors (top 10–15% national cohort) with 16/20 overall, 16/20 in Mathematics, and 15/20 in Physics-Chemistry.",
+          "Completed European Section, Mathématiques Expertes, voluntary Portuguese elective, and a five-week solo ADN-AEFE exchange in Portugal (2023).",
+        ],
+        bulletsEs: [
+          "Obtuve Honores Máximos (top 10–15% nacional) con 16/20 general, 16/20 en Matemática y 15/20 en Física-Química.",
+          "Completé Sección Europea, Mathématiques Expertes, electiva voluntaria de Portugués y un intercambio individual ADN-AEFE de cinco semanas en Portugal (2023).",
         ],
       },
       {
         title: "Advanced Space Academy — Merit-Based Scholar",
+        titleEs: "Advanced Space Academy — Becario por Mérito",
         org: "U.S. Space & Rocket Center",
-        location: "Huntsville, AL",
+        orgEs: "U.S. Space & Rocket Center",
+        location: "Huntsville, AL, USA",
+        locationEs: "Huntsville, AL, EE.UU.",
         date: "May 2025",
+        dateEs: "Mayo 2025",
         bullets: [
-          "Received competitive scholarship for aerospace aptitude and completed hands-on space mission simulation experience.",
-          "Strengthened long-term aerospace focus through team mission procedures, applied science, and direct exposure to the U.S. Space & Rocket Center training environment.",
+          "Earned a competitive merit scholarship after four application cycles starting at age eleven; completed team spaceflight simulations and training.",
+          "Thank-you letter to scholarship donors was published as a feature story by the U.S. Space & Rocket Center Foundation.",
+        ],
+        bulletsEs: [
+          "Obtuve una beca por mérito después de cuatro postulaciones desde los once años; completé entrenamientos y simulaciones de misión en equipo.",
+          "Mi carta de agradecimiento a los donantes fue publicada en el sitio oficial de la U.S. Space & Rocket Center Foundation.",
         ],
       },
     ],
@@ -73,88 +124,159 @@ export const resumeSections: ResumeSection[] = [
     headingEs: "Experiencia",
     entries: [
       {
-        title: "Founder and Builder",
-        org: "Cor Ad Cor",
-        location: "Remote / Montevideo, Uruguay",
-        date: "2026 – Present",
+        title: "Event Organizer and Platform Builder",
+        titleEs: "Organizador de Eventos y Creador de Plataforma",
+        org: "BDE Stanislas Cannes (bdestancannes.com)",
+        orgEs: "BDE Stanislas Cannes (bdestancannes.com)",
+        location: "Cannes, France",
+        locationEs: "Cannes, Francia",
+        date: "Sept. 2026 – Present",
+        dateEs: "Sept. 2026 – Presente",
         bullets: [
-          "Developing coradcor.org as a private, free, human-first space for journaling, reflection, and optional peer support.",
-          "Designing separate journeys for Seekers who need to write or be heard and Listeners trained to be present without pressure to fix anyone.",
-          "Building product boundaries around privacy, safety, Listener formation, emotional prompts, breathing tools, and clear crisis-care limitations.",
+          "Built and manage bdestancannes.com (using AI-assisted development) for the student union, supporting digital tickets, Google Wallet passes, QR door scanning, and student membership tracking across ten classes (349 students).",
+          "Co-organizing campus events on the 2026–2027 calendar, including the Bal Masqué.",
+        ],
+        bulletsEs: [
+          "Construí y administro bdestancannes.com (con desarrollo asistido por IA) para el centro de estudiantes, gestionando entradas digitales, pases para Google Wallet, escaneo QR en puerta y seguimiento de adhesión en diez clases (349 alumnos).",
+          "Co-organizo eventos del calendario 2026–2027, incluyendo el Bal Masqué.",
+        ],
+      },
+      {
+        title: "Founder and Builder",
+        titleEs: "Fundador y Constructor",
+        org: "Cor Ad Cor (coradcor.org)",
+        orgEs: "Cor Ad Cor (coradcor.org)",
+        location: "Remote",
+        locationEs: "Remoto",
+        date: "2026 – Present",
+        dateEs: "2026 – Presente",
+        bullets: [
+          "Developing coradcor.org (through AI-assisted coding and research) as a private, free, human-first space for personal reflection, journaling, and optional peer listening.",
+          "Designed separate journeys for Seekers and trained human Listeners, maintaining strict non-clinical boundaries (not therapy or crisis care) and local crisis-support signposting.",
+        ],
+        bulletsEs: [
+          "Desarrollando coradcor.org (con código e investigación asistidos por IA) como espacio privado, gratuito y humano para escribir, reflexionar y pedir escucha entre pares.",
+          "Diseñé recorridos separados para quienes buscan apoyo y para oyentes capacitados, con límites claros no clínicos (no es terapia ni atención de crisis) y derivación a líneas locales de ayuda.",
         ],
       },
       {
         title: "Co-Founder",
-        org: "Foro Ágora",
-        location: "Montevideo, Uruguay",
+        titleEs: "Cofundador",
+        org: "Foro Ágora (foroagora.org)",
+        orgEs: "Foro Ágora (foroagora.org)",
+        location: "Montevideo, Uruguay · Remote",
+        locationEs: "Montevideo, Uruguay · Remoto",
         date: "2026 – Present",
+        dateEs: "2026 – Presente",
         bullets: [
-          "Co-founding a youth-focused financial education platform that teaches money, investing, companies, and markets through fundamental analysis.",
-          "Building the project as an educational community with learning content, events, resources, and student tools rather than trading tips or buy/sell signals.",
-          "Leading product vision, strategy, communications, and community growth alongside the founding team.",
-          "Designing the program as free in-person classes for secondary students — recorded and republished online with open resources, assessments, and certificates — structured as a volunteer-run non-profit with institutional partners.",
+          "Co-founded a non-profit youth financial education initiative with Nicolás Sales, teaching how companies, financial statements, and markets work through fundamental analysis rather than trading tips.",
+          "Delivered the first open in-person session at Casa INJU (supported by INJU / MIDES Uruguay) in July 2026 with 36 registered students, and expanded the web platform (with AI assistance) to include open classrooms and a preparatory math hub.",
+        ],
+        bulletsEs: [
+          "Cofundé junto a Nicolás Sales una iniciativa sin fines de lucro de educación financiera juvenil, enseñando a analizar empresas y mercados desde el análisis fundamental y no desde señales de trading.",
+          "Dictamos la primera clase abierta presencial en Casa INJU (con apoyo de INJU / MIDES) en julio de 2026 con 36 inscriptos, y amplié la plataforma web (con ayuda de IA) sumando aulas abiertas y práctica de matemática.",
         ],
       },
       {
-        title: "SAT Tutor, March Bootcamp",
-        org: "Schoolhouse.world (College Board Partner)",
-        location: "Remote",
+        title: "Freelance Web and Operations Projects",
+        titleEs: "Proyectos Independientes Web y de Operaciones",
+        org: "TRADAZUR · Ana Schaffner · ICI · 8 de Aches",
+        orgEs: "TRADAZUR · Ana Schaffner · ICI · 8 de Aches",
+        location: "France & Uruguay",
+        locationEs: "Francia y Uruguay",
         date: "2026",
+        dateEs: "2026",
         bullets: [
-          "Approved for Honorary Certification in the SAT Prep Course Challenge.",
-          "Selected as tutor for the March SAT Bootcamp after competitive onboarding, providing peer-to-peer academic coaching in a global digital environment.",
+          "Built AI-assisted web and workflow solutions for clients, including an internal invoice, freight, and margin reconciliation tool for French beverage wholesaler TRADAZUR, an editorial 3D architectural portfolio for Ana Schaffner, and an e-commerce store with Mercado Pago for 8 de Aches.",
+          "Conducted an authorized passive website security review for Instituto de Cardiología Integral (ici.org.uy) to help remediate common web configuration issues.",
+        ],
+        bulletsEs: [
+          "Construí soluciones web y operativas apoyándome en IA para distintos clientes, incluyendo una herramienta interna de facturas, fletes y márgenes para la mayorista francesa TRADAZUR, el portafolio editorial 3D de la arquitecta Ana Schaffner y la tienda online de 8 de Aches con Mercado Pago.",
+          "Realicé una revisión pasiva y autorizada de seguridad web para el Instituto de Cardiología Integral (ici.org.uy) para ayudarlos a corregir problemas básicos de configuración.",
+        ],
+      },
+      {
+        title: "SAT Bootcamp Tutor",
+        titleEs: "Tutor de Bootcamp SAT",
+        org: "Schoolhouse.world (College Board Partner)",
+        orgEs: "Schoolhouse.world (Socio de College Board)",
+        location: "Remote",
+        locationEs: "Remoto",
+        date: "2026",
+        dateEs: "2026",
+        bullets: [
+          "Earned Honorary Certification in the SAT Prep Course Challenge and tutored international students in SAT mathematics during the March Bootcamp.",
+        ],
+        bulletsEs: [
+          "Obtuve Certificación Honoraria en el SAT Prep Course Challenge y acompañé a estudiantes internacionales en matemática SAT durante el Bootcamp de Marzo.",
         ],
       },
       {
         title: "Co-Secretary General",
+        titleEs: "Co-Secretario General",
         org: "LFMUN — Lycée Français Model United Nations",
+        orgEs: "LFMUN — Model United Nations del Lycée Français",
         location: "Montevideo, Uruguay",
+        locationEs: "Montevideo, Uruguay",
         date: "2025",
+        dateEs: "2025",
         bullets: [
-          "Managed academic and logistical execution for 150+ participants after a four-year progression from delegate to conference leadership.",
-          "Led complex debates on ethics, technology, and the use of drones in international humanitarian law.",
-          "Designed and 3D-printed custom awards for participants; recognized as Best Delegate in 2024.",
+          "Managed academic and logistical execution for 150+ participants across 13 schools after a four-year progression from delegate to conference leadership.",
+          "Chaired debates on ethics, technology, and drones in international humanitarian law; modeled and 3D-printed custom conference awards; Best Delegate (2024).",
+        ],
+        bulletsEs: [
+          "Lideré la organización académica y logística para más de 150 participantes de 13 colegios tras cuatro años de progresión desde delegado hasta Secretario General.",
+          "Presidí debates sobre ética, tecnología y drones en derecho internacional humanitario; diseñé e imprimí en 3D los premios de la conferencia; Mejor Delegado (2024).",
         ],
       },
       {
-        title: "Student Event Organizer",
-        org: "Lycée Français Jules Supervielle",
+        title: "Student Event Organizer & Event Director",
+        titleEs: "Organizador de Eventos Estudiantiles y Director de Eventos",
+        org: "Lycée Français Jules Supervielle & Warmup Method",
+        orgEs: "Lycée Français Jules Supervielle y Warmup Method",
         location: "Montevideo, Uruguay",
+        locationEs: "Montevideo, Uruguay",
         date: "2025",
+        dateEs: "2025",
         bullets: [
-          "Organized eight student and community events: La Nuit 28/02, La Nuit 2, La Nuit 3, La Fet 1, La Fet 2, the French graduation ball, Proyecto LEA, and LFMUN.",
-          "Led La Nuit 28/02 as a separate large-scale event with 821 tickets sold and 406,090 UYU in gross revenue.",
-          "Led La Nuit 2 as its own larger edition with 1,246 tickets sold, 606,700 UYU projected gross revenue, and 310,500 UYU in costs.",
-          "Managed graduation fund budget totaling 1,382,000 UYU (approximately $35,000 USD).",
-          "Developed QR-code digital access control for events with 1,250+ attendees and rebuilt corrupted logistical databases within 24 hours of launch.",
+          "Organized eight student and community events (La Nuit 28/02 — 821 tickets; La Nuit 2 — 1,246 tickets; La Nuit 3; La Fet 1 & 2; French graduation gala; Proyecto LEA; LFMUN) plus two events at Warmup Method.",
+          "Managed budgets totaling over 1,382,000 UYU (~$35,000 USD), built QR-code access control for 1,250+ attendees, and rebuilt corrupted logistics records 24 hours before launch.",
+        ],
+        bulletsEs: [
+          "Organicé ocho eventos estudiantiles y comunitarios (La Nuit 28/02 — 821 entradas; La Nuit 2 — 1.246 entradas; La Nuit 3; La Fet 1 y 2; bal de graduación francés; Proyecto LEA; LFMUN) más dos eventos en Warmup Method.",
+          "Administré presupuestos por más de 1.382.000 UYU (~$35.000 USD), implementé acceso digital con QR para 1.250+ asistentes y reconstruí registros logísticos caídos 24 horas antes de un evento.",
         ],
       },
       {
         title: "Volunteer and Drone Surveyor",
-        org: "TECHO",
+        titleEs: "Voluntario y Relevador con Drones",
+        org: "TECHO Uruguay",
+        orgEs: "TECHO Uruguay",
         location: "Uruguay",
+        locationEs: "Uruguay",
         date: "2025",
+        dateEs: "2025",
         bullets: [
-          "Constructed transitional housing for families in settlements.",
-          "Provided aerial land surveys using a personal drone for logistical planning and documented construction progress for the media team.",
+          "Built transitional housing with families in informal settlements and flew aerial drone surveys to assist with site planning and progress documentation.",
+        ],
+        bulletsEs: [
+          "Construí viviendas transitorias junto a familias en asentamientos y realicé relevamientos aéreos con drone para apoyar la planificación y registro de obra.",
         ],
       },
       {
-        title: "Event Director",
-        org: "Warmup Method (Event Production)",
-        location: "Montevideo, Uruguay",
-        date: "2025",
-        bullets: [
-          "Created, organized, designed, and led two large-scale events, combining operations, event design, communication, and on-site execution.",
-        ],
-      },
-      {
-        title: "Logistics and Operations Intern",
+        title: "Operations Intern",
+        titleEs: "Pasante de Operaciones",
         org: "LKSUR (Infrastructure & Sanitation)",
+        orgEs: "LKSUR (Infraestructura y Saneamiento)",
         location: "Montevideo, Uruguay",
-        date: "2022",
+        locationEs: "Montevideo, Uruguay",
+        date: "June 2022",
+        dateEs: "Junio 2022",
         bullets: [
-          "Worked with project records and reviewed completed infrastructure and sanitation projects, gaining early exposure to operational documentation and civil-infrastructure workflows.",
+          "Reviewed civil-infrastructure and sanitation project files and operational documentation.",
+        ],
+        bulletsEs: [
+          "Revisé archivos de proyectos de infraestructura civil y saneamiento y su documentación operativa.",
         ],
       },
     ],
@@ -165,53 +287,57 @@ export const resumeSections: ResumeSection[] = [
     headingEs: "Proyectos Técnicos",
     entries: [
       {
-        title: "6-DOF Rocketry Simulation",
-        org: "Python · Excel · LSODA · Aerodynamics · SimScale",
+        title: "Rocket Trajectory Simulation",
+        titleEs: "Simulación de Trayectoria de Cohetes",
+        org: "Excel · SimScale · Python (AI-assisted)",
+        orgEs: "Excel · SimScale · Python (asistido por IA)",
         bullets: [
-          "Built and documented an interactive model rocketry trajectory simulator for altitude, velocity, range, drag, Mach number, and launch-angle tradeoffs.",
-          "Originally developed for the French Baccalauréat Grand Oral; continued refining the simulator after the exam out of independent technical interest.",
+          "Built a model-rocketry flight simulation in Excel with SimScale aerodynamic estimates for the French Baccalauréat Grand Oral, and continued expanding it afterward with AI-assisted Python scripts and an interactive web replay.",
+        ],
+        bulletsEs: [
+          "Desarrollé una simulación de vuelo de cohetes a escala en Excel con estimaciones aerodinámicas en SimScale para el Grand Oral del Baccalauréat francés, y seguí ampliándola después con scripts en Python asistidos por IA y una versión interactiva en la web.",
         ],
       },
       {
-        title: "Cor Ad Cor",
-        org: "React · TypeScript · Privacy · Peer Support · Safety",
+        title: "Solar Water Distillers (2020 Prototype & 2026 DHS-C Hybrid Build)",
+        titleEs: "Destiladores Solares de Agua (Prototipo 2020 y DHS-C Híbrido 2026)",
+        org: "Solar Thermal · Peltier Cells · 3D Printing · Arduino",
+        orgEs: "Energía Solar · Celdas Peltier · Impresión 3D · Arduino",
         bullets: [
-          "Developing a private, free, human-first peer-support and emotional reflection platform at coradcor.org.",
-          "Product design centers on anonymous journaling, optional human listening, Listener formation, emotional prompts, breathing tools, and safety-aware moderation.",
-          "Defined the platform’s boundaries clearly: Cor Ad Cor is not therapy, not crisis care, not a social network, and not an AI companion replacing people.",
+          "Built a home solar still from salvaged materials in Nov. 2020 that produced 300–350 mL of distilled water from 1.5 L of seawater across ~6 hours of sun in Montevideo.",
+          "Co-built a second-generation hybrid prototype (DHS-C) at FING-UdelaR combining solar evaporation, water-cooled Peltier condensation, heat recovery, and a 3D-printed condenser head (documented via an AI-assisted 3D explorer in /lab).",
+        ],
+        bulletsEs: [
+          "Construí en nov. 2020 un destilador solar casero con materiales recuperados que produjo 300–350 mL de agua destilada a partir de 1,5 L de agua de mar en ~6 horas de sol en Montevideo.",
+          "Construimos en equipo en FING-UdelaR una segunda versión híbrida (DHS-C) combinando evaporación solar, condensación Peltier refrigerada por agua, recuperación térmica y cabezal impreso en 3D (documentada con un explorador 3D asistido por IA en /lab).",
         ],
       },
       {
-        title: "Solar Water Distiller",
-        org: "Solar Energy · Peltier Cells · Sustainability · Prototyping",
-        date: "2020",
+        title: "Flipper Zero Mini-Apps & Personal Workflow Tools",
+        titleEs: "Mini-Apps para Flipper Zero y Herramientas Personales",
+        org: "Hardware Experiments · AI-Assisted Coding",
+        orgEs: "Experimentos Hardware · Programación con IA",
         bullets: [
-          "Engineered a solar distillation prototype from scrap materials to support drinking-water access in low-income contexts.",
-          "Ran two full days of instrumented field testing in Montevideo (ambient 16–22 °C), logging ambient and internal water temperatures and producing roughly 300–350 ml of distilled water per run from 1.5 L of seawater over about six hours of sun.",
-          "Optimized later iterations with Peltier cells, voltage regulation, and repurposed PC heatsinks to lower the dew point and improve condensation efficiency.",
+          "Using AI-assisted programming, built small Flipper Zero utilities (an offline preparatory math exercise viewer, a study desk clock, and an open-source social game kit) alongside a personal Git/macOS study workspace (MyRoom & TARS).",
+        ],
+        bulletsEs: [
+          "Mediante programación asistida por IA, armé pequeñas utilidades para Flipper Zero (visor offline de ejercicios de matemática, reloj de estudio y kit social open-source) junto a mi espacio personal de organización y estudio en Mac (MyRoom y TARS).",
         ],
       },
+    ],
+  },
+  {
+    id: "research",
+    heading: "Essays and AI-Assisted Research",
+    headingEs: "Ensayos e Investigación con Apoyo de IA",
+    entries: [
       {
-        title: "DHS-C — Hybrid Solar Water Distiller v2.0",
-        org: "Thermodynamics · Condenser Design · Thermoelectrics · Prototyping",
+        title: "",
         bullets: [
-          "Designed and documented a second-generation distiller with a redesigned condenser module combining solar-thermal evaporation and thermoelectric condensation.",
-          "Produced full technical documentation and recorded bench tests of the working unit, scaling the 2020 proof of concept toward daily household output.",
+          "Authored essays and exploratory reports combining personal writing and thesis direction with AI assistance for literature synthesis and formal document structure — covering cooperation vs. destructive competition in demanding academic environments, Stoic self-regulation in the attention economy, and suicide-prevention context in Uruguay informing Cor Ad Cor.",
         ],
-      },
-      {
-        title: "Event Operations Systems",
-        org: "Budgets · Ticketing · QR Access · Supplier Coordination",
-        bullets: [
-          "Built operational systems for student events, including ticketing lists, budget tracking, QR access control, supplier payments, and post-event reconciliation.",
-          "Separated each major event into its own budget and logistics model, including La Nuit 28/02 and La Nuit 2 as distinct productions.",
-        ],
-      },
-      {
-        title: "MUN Technical Integration",
-        org: "3D Printing · Blender · Event Design",
-        bullets: [
-          "Designed and 3D-printed custom awards for Model UN conferences, integrating technical design tools with diplomatic event management.",
+        bulletsEs: [
+          "Escribí ensayos e informes exploratorios combinando mis propias ideas y dirección argumental con apoyo de IA para búsqueda bibliográfica y formato técnico — abordando cooperación frente a competencia destructiva en entornos académicos exigentes, autorregulación estoica en la economía de la atención y prevención del suicidio en Uruguay como base de Cor Ad Cor.",
         ],
       },
     ],
@@ -222,59 +348,77 @@ export const resumeSections: ResumeSection[] = [
     headingEs: "Liderazgo, Servicio y Deporte",
     entries: [
       {
-        title: "Model United Nations",
-        org: "Delegate → Chair → Co-Secretary General",
+        title: "EcoloJules — Co-Founder and Eco-Délégué",
+        titleEs: "EcoloJules — Cofundador y Eco-Délégué",
+        org: "Lycée Français Jules Supervielle",
+        orgEs: "Lycée Français Jules Supervielle",
+        date: "2024 – 2025",
+        dateEs: "2024 – 2025",
         bullets: [
-          "Advanced through a four-year progression from delegate to Co-Secretary General of LFMUN 2025.",
-          "Built communication, negotiation, public-speaking, committee design, and cross-cultural leadership skills through repeated conference roles.",
+          "Implemented school-wide waste sorting and helped acquire a machine to recycle plastic bottles into 3D-printing filament.",
+        ],
+        bulletsEs: [
+          "Impulsé un sistema escolar de clasificación de residuos y ayudé a gestionar una máquina para reciclar botellas plásticas en filamento de impresión 3D.",
         ],
       },
       {
-        title: "Water Polo",
-        org: "Biguá Club · National U18 Pre-Selection",
+        title: "Water Polo, Open Water Swimming, and Scuba Diving",
+        titleEs: "Waterpolo, Aguas Abiertas y Buceo PADI",
+        org: "Biguá Club · National U18 Pre-Selection · PADI Open Water Diver",
+        orgEs: "Club Biguá · Pre-selección Nacional U18 · PADI Open Water Diver",
         bullets: [
-          "Trained more than 20 hours per week and earned pre-selection for the Uruguayan National U18 team.",
-          "Continued competing after being ranked first alternate, using disciplined training and resilience to outperform rostered players.",
+          "Trained 20+ hours/week in water polo at Biguá Club and earned Uruguayan National U18 pre-selection, continuing to train without missing a session after being named first alternate.",
+          "Earned three podium finishes (1st, 2nd, and 3rd) across five open-water races (1,250 m – 5,000 m), and hold PADI Open Water Diver certification.",
         ],
-      },
-      {
-        title: "Open Water Swimming and PADI Scuba Diving",
-        org: "Regional races · Certified Open Water Diver",
-        bullets: [
-          "Earned three podium finishes in regional open-water endurance races of approximately 1,500 meters.",
-          "Applied classroom physics to pressure, buoyancy, and safety procedures through PADI Open Water Diver certification.",
+        bulletsEs: [
+          "Entrené más de 20 horas semanales de waterpolo en el Club Biguá y fui preseleccionado para la Selección Uruguaya U18, manteniendo asistencia perfecta incluso tras quedar como primer suplente.",
+          "Obtuve tres podios (1.º, 2.º y 3.er puesto) en cinco travesías de aguas abiertas (1.250 m – 5.000 m) y certificación PADI Open Water Diver.",
         ],
       },
     ],
   },
   {
     id: "awards",
-    heading: "Awards and Honors",
-    headingEs: "Premios y Honores",
+    heading: "Awards, Honors, and Endorsements",
+    headingEs: "Premios, Honores y Recomendaciones",
     entries: [
       {
         title: "",
         bullets: [
-          "Advanced Space Academy Scholarship — merit-based scholar at the U.S. Space & Rocket Center, Huntsville, Alabama (2025).",
-          "French Baccalauréat Mention Très Bien — highest honors distinction; top 10–15% national cohort (2025).",
-          "MUN Best Delegate — recognized for communication, negotiation, and analytical performance (2024).",
-          "National Water Polo U18 Pre-Selection — competitive athletic recognition in Uruguay.",
+          "Advanced Space Academy Scholarship — Merit-based scholar at the U.S. Space & Rocket Center, Huntsville, AL (2025).",
+          "French Baccalauréat Mention Très Bien — Highest honors (16/20 overall, 16/20 Mathematics; top 10–15% cohort, 2025).",
+          "Schoolhouse.world Honorary Certification — SAT Prep Course Challenge & March Bootcamp Tutor (2026).",
+          "MUN Best Delegate (2024) & LFMUN Co-Secretary General (2025).",
+          "Faculty Endorsements — Recommended without reservation by Physics teacher María José Lorenzo (\"Always among the 5 most outstanding students\") and Mathematics teacher Guillermo Penadés (\"Unwavering diligence and methodical precision\").",
+        ],
+        bulletsEs: [
+          "Beca Advanced Space Academy — Becario por mérito en el U.S. Space & Rocket Center, Huntsville, AL (2025).",
+          "Baccalauréat Français Mention Très Bien — Honores máximos (16/20 general, 16/20 en Matemática; top 10–15% nacional, 2025).",
+          "Certificación Honoraria Schoolhouse.world — SAT Prep Course Challenge y Tutor del Bootcamp de Marzo (2026).",
+          "MUN Mejor Delegado (2024) y Co-Secretario General de LFMUN (2025).",
+          "Recomendaciones Docentes — Recomendado sin reservas por mi profesora de Física María José Lorenzo (\"Siempre entre los 5 estudiantes más destacados\") y mi profesor de Matemática Guillermo Penadés (\"Diligencia inquebrantable y precisión metódica\").",
         ],
       },
     ],
   },
   {
     id: "skills",
-    heading: "Skills",
-    headingEs: "Habilidades",
+    heading: "Skills & AI Transparency",
+    headingEs: "Habilidades y Uso de IA",
     entries: [
       {
         title: "",
         bullets: [
-          "Languages: Spanish (native), French (BAC fluent), English (TOEFL 103), Portuguese (fluent).",
-          "Technical: Python, Excel modeling, numerical simulation, LSODA, SimScale, React, TypeScript, Supabase, Blender, 3D design, 3D printing, drone piloting, photography.",
-          "Operations and leadership: event management, budget ownership, QR access systems, crisis management, public speaking, cross-cultural communication, team leadership, service project execution.",
-          "Professional services: web design, drone videography, video editing, 3D modeling, event planning, technical research collaboration, and AI/automation support for mission-driven work.",
+          "Languages: Spanish (native), French (BAC / CPGE fluent), English (TOEFL 103), Portuguese (fluent).",
+          "AI-Assisted Software & Simulation: Strong fluency directing AI tools to build, debug, and ship web applications (React, TypeScript, Supabase, Cloudflare), Python numerical scripts, workflow automations, and LaTeX documents — grounded in understanding the logic, architecture, and verification of each tool.",
+          "Hands-On Engineering & Media: Excel modeling, 3D printing, Blender & SolidWorks 3D modeling, SimScale aerodynamics, basic Arduino/Peltier circuits, drone piloting, photography, and DaVinci Resolve video editing.",
+          "Leadership & Operations: Event production, budget management ($35k+ USD), QR access systems, crisis problem-solving, public speaking, and fundamental financial analysis.",
+        ],
+        bulletsEs: [
+          "Idiomas: Español (nativo), Francés (fluido BAC / CPGE), Inglés (TOEFL 103), Portugués (fluido).",
+          "Software y Simulación con IA: Gran fluidez dirigiendo herramientas de inteligencia artificial para programar, depurar y lanzar aplicaciones web (React, TypeScript, Supabase, Cloudflare), scripts numéricos en Python, automatizaciones y documentos en LaTeX — entendiendo la lógica, la arquitectura y cómo validar cada herramienta.",
+          "Taller, Ingeniería y Medios: Modelado en Excel, impresión 3D, modelado 3D en Blender y SolidWorks, aerodinámica en SimScale, circuitos básicos con Arduino y celdas Peltier, pilotaje de drones, fotografía y edición en DaVinci Resolve.",
+          "Liderazgo y Operaciones: Producción de eventos, gestión presupuestaria (+$35k USD), control de acceso con QR, resolución de crisis, oratoria y análisis financiero fundamental.",
         ],
       },
     ],

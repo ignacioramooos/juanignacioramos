@@ -7,51 +7,61 @@ import { useLanguage } from "@/i18n/LanguageContext";
 
 const education = [
   {
-    title: "Lycée Stanislas, Cannes",
+    title: "Institut Stanislas Cannes",
     subtitle: "CPGE — Classe Préparatoire aux Grandes Écoles, MPSI (Mathématiques, Physique, Sciences de l'Ingénieur)",
     subtitleEs: "CPGE — Classe Préparatoire aux Grandes Écoles, MPSI (Matemática, Física, Ciencias de la Ingeniería)",
     period: "September 2026 – Present · Cannes, France", periodEs: "Septiembre 2026 – Presente · Cannes, Francia",
     highlights: [
-      "Selective two-year intensive program admitted via Parcoursup",
-      "Prepares for France's Grandes Écoles.",
+      "Selective two-year French preparatory program admitted via Parcoursup",
+      "Intensive training in higher mathematics, physics-chemistry, engineering sciences, and computer science toward the Grandes Écoles entrance exams",
     ],
     highlightsEs: [
-      "Programa intensivo selectivo de dos años, admisión vía Parcoursup",
-      "Prepara para las Grandes Écoles de Francia.",
+      "Programa preparatorio francés selectivo de dos años, admisión vía Parcoursup",
+      "Formación intensiva en matemática superior, física-química, ciencias de la ingeniería e informática para los concursos de las Grandes Écoles",
     ],
   },
   {
     title: "Universidad de la República (UdelaR)",
-    subtitle: "Facultad de Ingeniería — quantitative engineering foundation",
-    subtitleEs: "Facultad de Ingeniería — base cuantitativa e ingenieril",
-    period: "Enrolled February 2026", periodEs: "Inscripto Febrero 2026",
-    highlights: ["Mathematics, physics, and systems thinking for engineering", "Building advanced quantitative foundations for aerospace applications"],
-    highlightsEs: ["Matemática, física y pensamiento sistémico para ingeniería", "Construyendo bases cuantitativas avanzadas para aplicaciones aeroespaciales"],
+    subtitle: "Facultad de Ingeniería (FING) — Engineering coursework",
+    subtitleEs: "Facultad de Ingeniería (FING) — Primer semestre de ingeniería",
+    period: "February – July 2026 · Montevideo, Uruguay", periodEs: "Febrero – Julio 2026 · Montevideo, Uruguay",
+    highlights: [
+      "Coursework in Calculus, Linear Algebra, and Physics prior to moving to France",
+      "Co-built the second-generation hybrid solar-thermoelectric water distiller (DHS-C) as a team workshop project",
+    ],
+    highlightsEs: [
+      "Cursé Cálculo, Álgebra Lineal y Física antes de mudarme a Francia",
+      "Construimos en equipo la segunda versión del destilador de agua híbrido solar-termoeléctrico (DHS-C)",
+    ],
   },
   {
     title: "Lycée Français Jules Supervielle",
     subtitle: 'Baccalauréat Français — "Mention Très Bien" (Highest Honors)',
     subtitleEs: 'Baccalauréat Français — "Mention Très Bien" (Honores Máximos)',
-    period: "Graduated December 2025", periodEs: "Graduado Diciembre 2025",
+    period: "Graduated December 2025 · Montevideo, Uruguay", periodEs: "Graduado Diciembre 2025 · Montevideo, Uruguay",
     highlights: [
-      "Top 10–15% of the national cohort",
-      "European Section; Mathématiques Expertes (Advanced Mathematics)",
-      "Portuguese Language elective",
-      "34–40 hours weekly instructional load, ~40% at AP/A-Level standards",
+      "Top 10–15% of the national cohort (16/20 overall, 16/20 in Mathematics)",
+      "European Section, Mathématiques Expertes, and voluntary Portuguese elective",
+      "Five-week solo ADN-AEFE exchange in Portugal (2023)",
     ],
     highlightsEs: [
-      "Top 10–15% de la cohorte nacional",
-      "Sección Europea; Mathématiques Expertes (Matemáticas Avanzadas)",
-      "Electiva de Lengua Portuguesa",
-      "34–40 horas semanales de instrucción, ~40% a nivel AP/A-Level",
+      "Top 10–15% de la cohorte nacional (16/20 general, 16/20 en Matemática)",
+      "Sección Europea, Mathématiques Expertes y electiva voluntaria de Portugués",
+      "Intercambio individual ADN-AEFE de cinco semanas en Portugal (2023)",
     ],
   },
   {
     title: "Advanced Space Academy (Space Camp)",
-    subtitle: "Merit-Based Scholar", subtitleEs: "Becario por Mérito",
+    subtitle: "U.S. Space & Rocket Center — Merit-Based Scholar", subtitleEs: "U.S. Space & Rocket Center — Becario por Mérito",
     period: "May 2025 · Huntsville, Alabama, USA", periodEs: "Mayo 2025 · Huntsville, Alabama, EE.UU.",
-    highlights: ["Competitive scholarship awarded for aerospace aptitude", "Hands-on experience with space mission simulations"],
-    highlightsEs: ["Beca competitiva otorgada por aptitud aeroespacial", "Experiencia práctica con simulaciones de misiones espaciales"],
+    highlights: [
+      "Awarded a merit scholarship after applying four times starting at age eleven",
+      "Hands-on space mission simulations; thank-you letter later featured on the Rocket Center Foundation website",
+    ],
+    highlightsEs: [
+      "Beca por mérito obtenida después de cuatro intentos desde los once años",
+      "Simulaciones prácticas de misiones espaciales; mi carta de agradecimiento fue publicada por la Rocket Center Foundation",
+    ],
   },
 ];
 

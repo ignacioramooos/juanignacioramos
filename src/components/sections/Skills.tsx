@@ -2,42 +2,47 @@ import { motion, useReducedMotion } from "framer-motion";
 import { useState } from "react";
 import { useLanguage } from "@/i18n/LanguageContext";
 
+// INTENTIONAL: AutoCAD is omitted from all technical skills lists per owner preference.
 const skillGroups = [
   {
     category: "Languages", categoryEs: "Idiomas",
     skills: [
       { name: "Spanish", nameEs: "Español", note: "Native", noteEs: "Nativo" },
-      { name: "French", nameEs: "Francés", note: "BAC Fluent", noteEs: "Fluido BAC" },
+      { name: "French", nameEs: "Francés", note: "BAC / CPGE Fluent", noteEs: "Fluido BAC / CPGE" },
       { name: "English", nameEs: "Inglés", note: "TOEFL 103", noteEs: "TOEFL 103" },
       { name: "Portuguese", nameEs: "Portugués", note: "Fluent", noteEs: "Fluido" },
     ],
   },
   {
-    category: "Technical", categoryEs: "Técnico",
+    category: "AI, Software & Simulation", categoryEs: "IA, Software y Simulación",
     skills: [
-      { name: "Excel Modeling", nameEs: "Modelado Excel" },
-      { name: "Simulation & Modeling", nameEs: "Simulación y Modelado" },
-      { name: "AutoCAD", nameEs: "AutoCAD" },
-      { name: "Blender & 3D Design", nameEs: "Blender y Diseño 3D" },
-      { name: "3D Printing", nameEs: "Impresión 3D" },
-      { name: "Drone Piloting", nameEs: "Pilotaje de Drones" },
-      { name: "Photography", nameEs: "Fotografía" },
+      { name: "AI-Assisted Building & Research", nameEs: "Construcción e Investigación con IA", note: "Core workflow", noteEs: "Flujo principal" },
+      { name: "Web Platforms (React, TypeScript, Supabase)", nameEs: "Plataformas Web (React, TypeScript, Supabase)", note: "Via AI", noteEs: "Vía IA" },
+      { name: "Python & Numerical Simulations", nameEs: "Python y Simulaciones Numéricas", note: "Via AI", noteEs: "Vía IA" },
+      { name: "Workflow Automations & Cloud Workers", nameEs: "Automatizaciones y Cloud Workers", note: "Via AI", noteEs: "Vía IA" },
+      { name: "Excel & Spreadsheet Modeling", nameEs: "Modelado en Excel y Planillas" },
+      { name: "LaTeX & Technical Writing", nameEs: "LaTeX y Documentación Técnica", note: "Via AI", noteEs: "Vía IA" },
     ],
   },
   {
-    category: "Leadership & Soft Skills", categoryEs: "Liderazgo y Habilidades Blandas",
+    category: "Engineering, Workshop & Media", categoryEs: "Ingeniería, Taller y Medios",
     skills: [
-      { name: "Problem Solving", nameEs: "Resolución de Problemas" },
-      { name: "Team Leadership", nameEs: "Liderazgo de Equipos" },
-      { name: "Event Management", nameEs: "Gestión de Eventos" },
+      { name: "3D Printing & Prototyping", nameEs: "Impresión 3D y Prototipado" },
+      { name: "Blender, SolidWorks & 3D Modeling", nameEs: "Blender, SolidWorks y Modelado 3D" },
+      { name: "SimScale Aerodynamics", nameEs: "Aerodinámica en SimScale" },
+      { name: "Arduino, Peltier & Basic Electronics", nameEs: "Arduino, Celdas Peltier y Electrónica", note: "With AI", noteEs: "Con IA" },
+      { name: "Flipper Zero & Hardware Experiments", nameEs: "Flipper Zero y Experimentos Hardware", note: "With AI", noteEs: "Con IA" },
+      { name: "Drone Piloting, Photography & Video Editing", nameEs: "Pilotaje de Drones, Fotografía y Edición" },
+    ],
+  },
+  {
+    category: "Leadership & Certifications", categoryEs: "Liderazgo y Certificaciones",
+    skills: [
+      { name: "Event Production & Budget Management", nameEs: "Organización de Eventos y Presupuestos" },
       { name: "Crisis Management", nameEs: "Gestión de Crisis" },
-      { name: "Public Speaking", nameEs: "Oratoria" },
-      { name: "Cross-cultural Communication", nameEs: "Comunicación Intercultural" },
-    ],
-  },
-  {
-    category: "Certifications", categoryEs: "Certificaciones",
-    skills: [
+      { name: "Public Speaking & Model UN", nameEs: "Oratoria y Diplomacia Model UN" },
+      { name: "Fundamental Financial Analysis", nameEs: "Análisis Financiero Fundamental" },
+      { name: "Schoolhouse.world SAT Tutor", nameEs: "Tutor SAT en Schoolhouse.world", note: "Certified", noteEs: "Certificado" },
       { name: "PADI Open Water Diver", nameEs: "PADI Buzo de Aguas Abiertas", note: "Certified", noteEs: "Certificado" },
     ],
   },
@@ -58,10 +63,15 @@ export const Skills = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.7, ease: EASE }}
-          className="font-display text-4xl sm:text-5xl font-medium tracking-tight mb-12"
+          className="font-display text-4xl sm:text-5xl font-medium tracking-tight mb-4"
         >
           {t.skills.title}
         </motion.h2>
+        <p className="text-sm sm:text-base text-muted-foreground leading-relaxed mb-10">
+          {lang === "es"
+            ? "Transparencia: uso las herramientas de programación, desarrollo web y simulación numérica de esta lista apoyándome en inteligencia artificial. Entiendo la lógica, la arquitectura y qué hace cada herramienta, y se me da muy bien dirigir a la IA para construir proyectos reales."
+            : "Transparency: I use the coding, web development, and numerical simulation tools below through AI-assisted workflows. I understand the logic, architecture, and role of each tool — and directing AI effectively is how I turn ideas into working projects."}
+        </p>
 
         <div>
           {skillGroups.map((group, gi) => {

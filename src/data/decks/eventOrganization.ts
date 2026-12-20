@@ -38,7 +38,7 @@ export const eventOrganizationDeck: Deck = {
             { title: "La Nuit 2", text: "1,246 tickets sold, 606,700 UYU projected gross revenue, and 310,500 UYU in costs." },
             { title: "University parties", text: "FING (UdelaR) welcome party, Seven committee, Proyecto LEA." },
             { title: "Institutional launches", text: "Foro Ágora launch at Casa INJU." },
-            { title: "Formal events", text: "LFMUN 2026 — Secretary General." },
+            { title: "Formal events", text: "LFMUN 2025 — Co-Secretary General (and LFMUN 2026 planning)." },
           ],
         },
       ],
@@ -107,10 +107,10 @@ export const eventOrganizationDeck: Deck = {
     },
     {
       id: "formal",
-      kicker: "04 · LFMUN 2026",
+      kicker: "04 · LFMUN 2025",
       title: "Formal, diplomatic and academic events",
       blocks: [
-        { type: "lead", text: "Role: Secretary General — Model UN of Lycée Français Jules Supervielle." },
+        { type: "lead", text: "Role: Co-Secretary General — Model UN of Lycée Français Jules Supervielle (LFMUN 2025; initiated 2026 planning)." },
         {
           type: "stats",
           items: [

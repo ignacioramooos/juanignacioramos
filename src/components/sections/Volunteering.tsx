@@ -3,28 +3,40 @@ import { useLanguage } from "@/i18n/LanguageContext";
 
 const items = [
   {
-    title: "Model UN Journey", titleEs: "Trayectoria Model UN",
-    subtitle: "Delegate → Chair → Secretary General", subtitleEs: "Delegado → Chair → Secretario General",
-    description: "Four-year progression from Delegate to Co-Secretary General of LFMUN 2025. Led committees on ethics, technology, and drone use in humanitarian law. Best Delegate 2024.",
-    descriptionEs: "Progresión de cuatro años desde Delegado hasta Co-Secretario General de LFMUN 2025. Lideré comités sobre ética, tecnología y uso de drones en derecho humanitario. Mejor Delegado 2024.",
-  },
-  {
-    title: "TECHO Housing Construction", titleEs: "Construcción de Viviendas TECHO",
-    subtitle: "Volunteer & Drone Surveyor", subtitleEs: "Voluntario y Relevador con Drones",
-    description: "Constructed transitional housing for families in settlements. Provided aerial land surveys with personal drone for logistical planning and documented progress for the media team.",
-    descriptionEs: "Construí viviendas de transición para familias en asentamientos. Realicé relevamientos aéreos con drone personal para planificación logística y documenté el avance para el equipo de medios.",
+    title: "Foro Ágora", titleEs: "Foro Ágora",
+    subtitle: "Free Youth Financial Education", subtitleEs: "Educación Financiera Gratuita para Jóvenes",
+    description: "Co-founded free financial literacy classes for young people in Uruguay (starting at Casa INJU with INJU/MIDES support) alongside open online learning resources.",
+    descriptionEs: "Cofundé clases gratuitas de educación financiera para jóvenes en Uruguay (comenzando en Casa INJU con apoyo de INJU/MIDES) junto con recursos abiertos en línea.",
   },
   {
     title: "Cor Ad Cor", titleEs: "Cor Ad Cor",
     subtitle: "Human-first peer support project", subtitleEs: "Proyecto humano de escucha entre pares",
-    description: "Developing an anonymous, free space for private journaling, reflection, and optional human listening, with safety boundaries and Listener formation built into the product.",
-    descriptionEs: "Desarrollando un espacio anónimo y gratuito para escritura privada, reflexión y escucha humana opcional, con límites de seguridad y formación de Listeners integrados al producto.",
+    description: "Developing an anonymous, free space for private journaling, reflection, and optional human listening, with clear safety boundaries and Listener training built in.",
+    descriptionEs: "Desarrollando un espacio gratuito y anónimo para escribir en privado, reflexionar y pedir escucha humana opcional, con límites claros de seguridad y formación para oyentes.",
+  },
+  {
+    title: "EcoloJules", titleEs: "EcoloJules",
+    subtitle: "Co-Founder & Eco-Délégué", subtitleEs: "Cofundador y Eco-Délégué",
+    description: "Set up a school-wide waste-sorting system and helped acquire a machine that recycles plastic bottles into 3D-printing filament.",
+    descriptionEs: "Impulsé un sistema de clasificación de residuos en todo el liceo y ayudé a gestionar una máquina para reciclar botellas plásticas en filamento de impresión 3D.",
+  },
+  {
+    title: "TECHO Housing Construction", titleEs: "Construcción de Viviendas TECHO",
+    subtitle: "Volunteer & Drone Surveyor", subtitleEs: "Voluntario y Relevador con Drones",
+    description: "Built transitional housing alongside families in settlements and flew aerial drone surveys to assist with site planning and progress documentation.",
+    descriptionEs: "Construí viviendas de transición junto a familias en asentamientos y realicé relevamientos aéreos con mi drone para ayudar con la logística y documentar el avance.",
+  },
+  {
+    title: "Model UN Journey", titleEs: "Trayectoria Model UN",
+    subtitle: "Delegate → Chair → Co-Secretary General", subtitleEs: "Delegado → Chair → Co-Secretario General",
+    description: "Four-year progression culminating as Co-Secretary General of LFMUN 2025 (150+ participants). Chaired committees on ethics, technology, and drones in humanitarian law. Best Delegate 2024.",
+    descriptionEs: "Progresión de cuatro años hasta Co-Secretario General de LFMUN 2025 (150+ participantes). Presidí comités sobre ética, tecnología y drones en derecho humanitario. Mejor Delegado 2024.",
   },
   {
     title: "Schoolhouse.world Tutor", titleEs: "Tutor en Schoolhouse.world",
     subtitle: "SAT Prep Bootcamp", subtitleEs: "Bootcamp de Preparación SAT",
-    description: "Selected as peer tutor for SAT March Bootcamp through competitive onboarding. Providing academic coaching and mentorship in a global digital environment.",
-    descriptionEs: "Seleccionado como tutor de pares para el Bootcamp SAT de Marzo a través de un proceso competitivo. Brindando coaching académico y mentoría en un entorno digital global.",
+    description: "Certified peer tutor for the March SAT Bootcamp, helping international students prepare for the math section.",
+    descriptionEs: "Tutor certificado entre pares en el Bootcamp SAT de Marzo, acompañando a estudiantes internacionales en su preparación de matemática.",
   },
 ];
 

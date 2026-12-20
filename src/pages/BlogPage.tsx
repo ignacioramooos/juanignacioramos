@@ -48,7 +48,7 @@ const BlogPage = () => {
     <main className="relative z-10 min-h-screen bg-background text-foreground">
       <SEOHead
         title="Blog — Juan Ignacio Ramos"
-        description="Essays, updates, and engineering notes from Juan Ignacio Ramos on aerospace, leadership, and the journey from Montevideo to university."
+        description="Essays, updates, and engineering notes from Juan Ignacio Ramos on aerospace, physics, leadership, and the path from Montevideo to CPGE MPSI in Cannes."
       />
       <Navbar />
       <div className="pt-32 pb-24 px-5 sm:px-[5vw]">

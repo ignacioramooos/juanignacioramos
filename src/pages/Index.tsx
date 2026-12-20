@@ -26,8 +26,8 @@ const Index = () => {
     <main className="portfolio relative min-h-screen text-foreground">
       <SEOHead
         title="Juan Ignacio Ramos - Portfolio"
-        description="Juan Ignacio Ramos is an aspiring aerospace engineer from Montevideo, Uruguay. Explore his portfolio, aerospace projects, leadership experience, French BAC Mention Très Bien, and Advanced Space Academy scholarship."
-        keywords="Juan Ignacio Ramos, aspiring aerospace engineer, Cor Ad Cor founder, event organizer, Advanced Space Academy Scholar, French BAC Mention Tres Bien, MUN Secretary General, peer support platform, Foro Agora, rocketry simulation, Montevideo engineering portfolio"
+        description="Juan Ignacio Ramos is an aspiring aerospace engineer from Montevideo, Uruguay, studying in CPGE MPSI at Institut Stanislas Cannes (France). Explore his portfolio, aerospace and solar-distillation prototypes, Cor Ad Cor, Foro Ágora, French BAC Mention Très Bien, and Advanced Space Academy scholarship."
+        keywords="Juan Ignacio Ramos, aspiring aerospace engineer, CPGE MPSI Institut Stanislas Cannes, Cor Ad Cor founder, Foro Agora co-founder, BDE Stanislas Cannes, Advanced Space Academy Scholar, French BAC Mention Tres Bien, MUN Secretary General, rocketry trajectory simulation, solar water distiller, Uruguay France engineering portfolio"
         jsonLd={{
           "@context": "https://schema.org",
           "@graph": [
@@ -47,7 +47,7 @@ const Index = () => {
       <Hero index={place} select={setPlace} />
       <HighlightReel />
       <About />
-      <Waypoints index={place} select={setPlace} />
+      <Waypoints />
       <WhatDrivesMe />
       <Experience />
       <Education />

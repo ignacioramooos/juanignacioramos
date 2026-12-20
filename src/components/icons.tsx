@@ -72,6 +72,7 @@ export const Package = make(P.Package, "Package");
 export const PanelLeft = make(P.SidebarSimple, "PanelLeft");
 export const Phone = make(P.Phone, "Phone");
 export const Play = make(P.Play, "Play");
+export const Pause = make(P.Pause, "Pause");
 export const Plus = make(P.Plus, "Plus");
 export const Presentation = make(P.Presentation, "Presentation");
 export const Printer = make(P.Printer, "Printer");

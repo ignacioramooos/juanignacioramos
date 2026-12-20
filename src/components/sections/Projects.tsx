@@ -37,6 +37,11 @@ export const Projects = () => {
           ))}
         </div>
       </header>
+      <p className="text-sm text-muted-foreground mt-6 max-w-2xl leading-relaxed">
+        {es
+          ? "Nota: en los proyectos de software, scripts en Python e investigaciones de esta página me apoyé en inteligencia artificial como herramienta de construcción. La idea, las decisiones de diseño, las pruebas y la validación fueron mías."
+          : "Note: for the software, Python scripts, and research work on this page, I used AI as a building and research tool while driving the concept, design decisions, testing, and validation myself."}
+      </p>
       {(filter === "all" || filter === "engineering") && <FlightReplay />}
       <div className="work-list">
         {all.map((project, i) => {

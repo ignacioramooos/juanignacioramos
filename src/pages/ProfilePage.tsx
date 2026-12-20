@@ -6,12 +6,16 @@ import { canonicalProfile, personJsonLd, websiteJsonLd } from "@/data/profile";
 
 const evidenceLinks = [
   { label: "LinkedIn", url: "https://www.linkedin.com/in/juanignacioramos1/" },
-  { label: "GitHub", url: "https://github.com/ignacioramooos" },
+  { label: "GitHub (@ignacioramooos)", url: "https://github.com/ignacioramooos" },
+  { label: "Cor Ad Cor", url: "https://coradcor.org" },
+  { label: "Foro Ágora", url: "https://foroagora.org" },
+  { label: "BDE Stanislas Cannes", url: "https://bdestancannes.com" },
   {
     label: "U.S. Space & Rocket Center Foundation feature",
     url: "https://rocketcenterfoundation.org/now-i-know-with-certainty-i-am-going-to-be-an-aerospace-engineer/",
   },
-  { label: "Documents", url: "https://juanignacioramos.com/documents" },
+  { label: "Photo Gallery", url: "https://gallery.juanignacioramos.com" },
+  { label: "Documents Archive", url: "https://juanignacioramos.com/documents" },
 ];
 
 const ProfilePage = () => {

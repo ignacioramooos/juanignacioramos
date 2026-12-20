@@ -64,7 +64,7 @@ export const quotes: Quote[] = [
     context: "On pioneering",
   },
   {
-    text: "Six degrees of freedom — that's what separates a paper airplane from a spacecraft. Mastering each one is the work of a lifetime.",
+    text: "Simulating a flight step by step teaches you fast: physics doesn't care how confident you feel, only whether your assumptions hold.",
     context: "On simulation",
   },
   // Learning & Growth
@@ -81,8 +81,12 @@ export const quotes: Quote[] = [
     context: "On curiosity",
   },
   {
-    text: "When you swim 1,500 meters in open water, you learn that the mind gives up long before the body does.",
+    text: "When you swim up to 5,000 meters in open water, you learn that the mind gives up long before the body does.",
     context: "On mental toughness",
+  },
+  {
+    text: "Balance is not two static scale pans frozen in place — it is an aircraft in flight, adjusting continuously to the wind.",
+    context: "On dynamic balance",
   },
   {
     text: "The classroom gave me knowledge. The field gave me wisdom. The failures gave me character.",

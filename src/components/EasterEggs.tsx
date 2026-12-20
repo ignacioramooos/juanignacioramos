@@ -230,7 +230,7 @@ export const EasterEggs = ({ servicesOnly = false }: {servicesOnly?:boolean}) =>
       {/* ── Footer (Easter Egg 2 trigger) — "a single quiet line" ──────────── */}
       <footer className={`mt-[16svh] pb-8 px-5 sm:px-[72px] transition-transform duration-1000 ${spin ? "rotate-[360deg]" : ""}`}>
         <div className="grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr] items-baseline gap-2 sm:gap-6 text-sm">
-          <p className="text-muted-foreground">{lang==="es"?"Aspirante a ingeniero aeroespacial":"Aspiring aerospace engineer"} · Montevideo</p>
+          <p className="text-muted-foreground">{lang==="es"?"Aspirante a ingeniero aeroespacial · Sitio construido con ayuda de IA":"Aspiring aerospace engineer · Site built with AI assistance"}</p>
           <nav className="flex flex-wrap gap-x-6 gap-y-1 sm:justify-center">
             <a href="/projects" className="text-foreground hover:text-muted-foreground transition-colors duration-200">{t.nav.projects}</a>
             <a href="/resume" className="text-foreground hover:text-muted-foreground transition-colors duration-200">{t.nav.resume}</a>

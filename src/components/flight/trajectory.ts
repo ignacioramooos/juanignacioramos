@@ -1,4 +1,4 @@
-// Original portfolio point-mass demo. Separate from the offline 6-DOF model.
+// Original portfolio point-mass demo. Separate from the offline spreadsheet/Python model.
 export interface SimulationParams {
   initialVelocity: number;
   mass: number;

@@ -141,8 +141,8 @@ export function FlightReplay() {
           <h2>{es ? "¿Más alto que la torre Eiffel?" : "Higher than the Eiffel Tower?"}</h2>
           <p className="text-muted-foreground leading-relaxed">
             {es
-              ? "La pregunta que dio origen a mi simulador de cohetes de 6 grados de libertad. Esta versión web sigue una masa puntual con gravedad y resistencia del aire en dos dimensiones."
-              : "The question behind my 6-DOF model rocketry simulator. This web version follows a point mass in two dimensions under gravity and air resistance."}
+              ? "La pregunta que dio origen a mi simulación de trayectoria de cohetes. Esta versión interactiva sigue una masa puntual con gravedad y resistencia del aire en dos dimensiones."
+              : "The question behind my model rocketry trajectory simulation. This interactive version follows a point mass in two dimensions under gravity and air resistance."}
           </p>
           <div className="readouts">
             <div>

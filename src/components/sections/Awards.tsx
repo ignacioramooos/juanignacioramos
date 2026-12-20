@@ -4,23 +4,30 @@ import { useLanguage } from "@/i18n/LanguageContext";
 
 const awards = [
   {
-    title: 'BAC "Mention Très Bien"',
-    description: "Highest Honors in the French Baccalaureate — top 10–15% of the national cohort.",
-    descriptionEs: "Honores Máximos en el Baccalauréat Français — top 10–15% de la cohorte nacional.",
+    title: 'BAC "Mention Très Bien" (16/20)',
+    description: "Highest Honors in the French Baccalauréat (16/20 overall, 16/20 Mathematics, 15/20 Physics-Chemistry) — top 10–15% of the national cohort.",
+    descriptionEs: "Honores Máximos en el Baccalauréat Français (16/20 general, 16/20 en Matemática, 15/20 en Física-Química) — top 10–15% de la cohorte nacional.",
     year: "2025",
   },
   {
     title: "Advanced Space Academy Scholarship",
     titleEs: "Beca Advanced Space Academy",
-    description: "Merit-based scholarship to attend Space Camp in Huntsville, Alabama, USA.",
-    descriptionEs: "Beca por mérito para asistir al Space Camp en Huntsville, Alabama, EE.UU.",
+    description: "Competitive merit-based scholarship to attend Advanced Space Academy at the U.S. Space & Rocket Center in Huntsville, Alabama, earned after four application cycles.",
+    descriptionEs: "Beca competitiva por mérito para asistir al Advanced Space Academy en el U.S. Space & Rocket Center (Huntsville, Alabama), obtenida tras cuatro ciclos de postulación.",
     year: "2025",
+  },
+  {
+    title: "Schoolhouse.world Honorary SAT Certification",
+    titleEs: "Certificación Honoraria SAT Schoolhouse.world",
+    description: "Awarded Honorary Certification in the SAT Prep Course Challenge and selected as international SAT Mathematics Bootcamp tutor.",
+    descriptionEs: "Distinguido con Certificación Honoraria en el SAT Prep Course Challenge y seleccionado como tutor internacional del Bootcamp de Matemática SAT.",
+    year: "2026",
   },
   {
     title: "MUN Best Delegate",
     titleEs: "MUN Mejor Delegado",
-    description: "Recognized for exceptional communication, negotiation, and analytical performance.",
-    descriptionEs: "Reconocido por comunicación, negociación y desempeño analítico excepcionales.",
+    description: "Recognized for exceptional diplomatic communication, negotiation, and analytical rigor prior to serving as LFMUN Co-Secretary General.",
+    descriptionEs: "Reconocido por comunicación diplomática, negociación y rigor analítico excepcionales antes de asumir como Co-Secretario General de LFMUN.",
     year: "2024",
   },
 ];

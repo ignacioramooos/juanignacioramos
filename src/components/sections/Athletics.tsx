@@ -4,21 +4,21 @@ import { useLanguage } from "@/i18n/LanguageContext";
 const athletics = [
   {
     title: "Water Polo", titleEs: "Waterpolo",
-    stats: "National Pre-selection (U18) · 20+ hrs/week", statsEs: "Pre-selección Nacional (U18) · 20+ hrs/semana",
-    description: "Bigua Club player with pre-selection for the Uruguayan National U18 team. Maintained rigorous training schedule, demonstrating resilience after being ranked as first alternate and subsequently outperforming rostered players.",
-    descriptionEs: "Jugador del Club Bigua con pre-selección para la Selección Uruguaya U18. Mantuve un riguroso calendario de entrenamiento, demostrando resiliencia tras ser clasificado como primer suplente y posteriormente superar a jugadores titulares.",
+    stats: "National Pre-Selection (U18) · Biguá Club · 20+ hrs/week", statsEs: "Pre-selección Nacional (U18) · Club Biguá · 20+ hrs/semana",
+    description: "Biguá Club player pre-selected for the Uruguayan National U18 squad, competing in Uruguay and Argentina (Rosario, Buenos Aires). Ranked first alternate (14th), never missed a late-night practice, helped a teammate resolve travel paperwork even when his absence would have opened a roster spot, and kept training with senior squads until outperforming rostered players.",
+    descriptionEs: "Jugador del Club Biguá preseleccionado para la Selección Uruguaya U18, con competencia en Uruguay y Argentina (Rosario, Buenos Aires). Clasificado como primer suplente (14.º), asistí a cada entrenamiento nocturno sin faltar, ayudé a un compañero titular con su documentación de viaje aun cuando su baja liberaba mi cupo, y entrené con planteles mayores hasta superar el nivel del plantel seleccionado.",
   },
   {
     title: "Open Water Swimming", titleEs: "Natación en Aguas Abiertas",
-    stats: "3 Podium Finishes · ~1,500m", statsEs: "3 Podios · ~1.500m",
-    description: "Multiple podium finishes (1st, 2nd, and 3rd place) in regional endurance races, demonstrating sustained physical performance and mental discipline.",
-    descriptionEs: "Múltiples podios (1er, 2do y 3er lugar) en carreras regionales de resistencia, demostrando rendimiento físico sostenido y disciplina mental.",
+    stats: "3 Podium Finishes · 5 Races (1,250 m – 5,000 m)", statsEs: "3 Podios · 5 Travesías (1.250 m – 5.000 m)",
+    description: "Earned 1st, 2nd, and 3rd place podium finishes across five regional open-water endurance races from 1,250 m to 5,000 m (including Isla Gorriti, Punta del Este 5k, and Playa Pocitos).",
+    descriptionEs: "Obtuve podios de 1.º, 2.º y 3.er puesto en cinco travesías regionales de resistencia en aguas abiertas entre 1.250 m y 5.000 m (incluyendo Isla Gorriti, 5k y Playa Pocitos).",
   },
   {
     title: "PADI Scuba Diving", titleEs: "Buceo PADI",
-    stats: "Open Water Diver Certified", statsEs: "Certificado Open Water Diver",
-    description: "Applied classroom physics (Boyle's Law, pressure dynamics) to real high-pressure underwater environments. An 'underwater classroom' bridging theory and practice.",
-    descriptionEs: "Apliqué física del aula (Ley de Boyle, dinámica de presión) a ambientes subacuáticos reales de alta presión. Un 'aula submarina' que une teoría y práctica.",
+    stats: "Certified Open Water Diver", statsEs: "Certificado Open Water Diver",
+    description: "Applied classroom physics (Boyle's Law, buoyancy, and hydrostatic pressure dynamics) to real underwater environments — an 'underwater classroom' connecting theory and calm execution.",
+    descriptionEs: "Apliqué física del aula (Ley de Boyle, flotabilidad y dinámica de presión hidrostática) en entornos subacuáticos reales — un 'aula submarina' que une teoría y ejecución bajo presión.",
   },
 ];
 

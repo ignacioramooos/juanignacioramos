@@ -6,8 +6,8 @@ const ProjectsPage = () => (
   <main className="min-h-screen bg-background text-foreground">
     <SEOHead
       title="Projects — Juan Ignacio Ramos"
-      description="Aerospace simulations, engineering builds, and software by Juan Ignacio Ramos — including rocketry simulation, Cor Ad Cor peer support, Foro Agora financial education, solar distillation, and 3D printing."
-      keywords="Juan Ignacio Ramos projects, Cor Ad Cor, peer support platform, emotional reflection platform, Foro Agora, financial education Uruguay, fundamental analysis education, aerospace simulation, 6-DOF rocketry simulation, student engineering portfolio, Supabase React project"
+      description="Engineering prototypes, simulations, and AI-assisted software builds by Juan Ignacio Ramos — including model rocketry simulation, hybrid solar water distillation, Cor Ad Cor, Foro Ágora, BDE Stanislas Cannes, TRADAZUR, and Ana Schaffner."
+      keywords="Juan Ignacio Ramos projects, rocket trajectory simulation, DHS-C hybrid solar distiller, Cor Ad Cor, Foro Agora, BDE Stanislas Cannes, TRADAZUR, Ana Schaffner portfolio, student engineering portfolio"
       jsonLd={{
         "@context": "https://schema.org",
         "@type": "CollectionPage",

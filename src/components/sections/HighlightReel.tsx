@@ -45,7 +45,7 @@ export const HighlightReel = () => {
     { value: 4, suffix: "", label: t.about.stats.languages, detail: t.about.stats.languagesDesc },
     { value: 35000, suffix: "+", label: t.about.stats.usdManaged, detail: t.about.stats.usdManagedDesc, prefix: "$" },
     { value: 4250, suffix: "+", label: t.about.stats.attendeesLed, detail: t.about.stats.attendeesLedDesc },
-    { value: 3, suffix: "", label: t.about.stats.keyHonors, detail: t.about.stats.keyHonorsDesc },
+    { value: 4, suffix: "", label: t.about.stats.keyHonors, detail: t.about.stats.keyHonorsDesc },
   ];
 
   return (

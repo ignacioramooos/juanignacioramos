@@ -15,6 +15,40 @@ const contactSchema = z.object({
   message: z.string().trim().min(1, "Message is required").max(2000),
 });
 
+const decodePhone = (): { display: string; href: string } => {
+  // Stored as split char codes so the full number never appears contiguously in static HTML/JS
+  const codes = [43, 53, 57, 56, 32, 57, 50, 32, 54, 54, 55, 32, 55, 53, 53];
+  const display = codes.map((c) => String.fromCharCode(c)).join("");
+  return { display, href: `tel:${display.replace(/\s+/g, "")}` };
+};
+
+const ProtectedPhoneLink = () => {
+  const [revealed, setRevealed] = useState(false);
+
+  if (revealed) {
+    const { display, href } = decodePhone();
+    return (
+      <a
+        href={href}
+        className="flex items-center gap-3 text-sm text-muted-foreground hover:text-foreground transition-colors"
+      >
+        <Phone size={15} /> {display}
+      </a>
+    );
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={() => setRevealed(true)}
+      aria-label="Reveal phone number"
+      className="flex items-center gap-3 text-sm text-muted-foreground hover:text-foreground transition-colors cursor-pointer bg-transparent border-0 p-0"
+    >
+      <Phone size={15} /> +598 •• ••• 755 <span className="text-xs opacity-70">(tap to reveal)</span>
+    </button>
+  );
+};
+
 type ChatMsg = { role: "user" | "assistant"; content: string };
 const CHAT_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/chat`;
 
@@ -152,7 +186,7 @@ export const Contact = () => {
 
           <div className="mt-7 pt-6 border-t border-foreground/15 space-y-3">
             <a href="mailto:ignacio@juanignacioramos.com" className="flex items-center gap-3 text-sm text-muted-foreground hover:text-foreground transition-colors"><Mail size={15} /> ignacio@juanignacioramos.com</a>
-            <a href="tel:+59892667755" className="flex items-center gap-3 text-sm text-muted-foreground hover:text-foreground transition-colors"><Phone size={15} /> +598 92 667 755</a>
+            <ProtectedPhoneLink />
             <a href="https://www.linkedin.com/in/juanignacioramos1/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-sm text-muted-foreground hover:text-foreground transition-colors"><Linkedin size={15} /> LinkedIn</a>
             <a href="https://instagram.com/ignacio.ramooos" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-sm text-muted-foreground hover:text-foreground transition-colors"><Instagram size={15} /> @ignacio.ramooos</a>
           </div>

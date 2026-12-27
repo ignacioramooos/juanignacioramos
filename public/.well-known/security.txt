@@ -1,0 +1,4 @@
+Contact: mailto:ignacio@juanignacioramos.com
+Expires: 2027-12-27T00:00:00.000Z
+Preferred-Languages: en, es, fr
+Canonical: https://juanignacioramos.com/.well-known/security.txt

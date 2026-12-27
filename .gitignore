@@ -28,3 +28,11 @@ dist-ssr
 # Playwright reports
 /test-results/
 /playwright-report/
+
+# Secrets (never commit)
+.env
+.env.*
+!.env.example
+
+# Private personal documents
+/Juan_Ignacio_Ramos_Common_App_Ivy_Plus_Master_Blueprint.pdf

@@ -32,7 +32,11 @@ cd <YOUR_PROJECT_NAME>
 # Step 3: Install the necessary dependencies.
 npm i
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
+# Step 4: Configure environment variables (copy template and fill in Supabase values).
+cp .env.example .env
+# Required for Supabase-backed pages: VITE_SUPABASE_URL, VITE_SUPABASE_PUBLISHABLE_KEY, VITE_SUPABASE_PROJECT_ID
+
+# Step 5: Start the development server with auto-reloading and an instant preview.
 npm run dev
 ```
 

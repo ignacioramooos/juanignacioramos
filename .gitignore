@@ -28,3 +28,8 @@ dist-ssr
 # Playwright reports
 /test-results/
 /playwright-report/
+
+# Secrets (never commit)
+.env
+.env.*
+!.env.example
